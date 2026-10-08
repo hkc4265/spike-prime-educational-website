@@ -1,0 +1,58 @@
+{
+  "hub": {
+    "dx": 51.6,
+    "dy": 34.1,
+    "visible": 42284,
+    "side": "right",
+    "ly": 38.7,
+    "lx": 80
+  },
+  "wheels": {
+    "dx": 65.5,
+    "dy": 49.4,
+    "visible": 34010,
+    "side": "right",
+    "ly": 84,
+    "lx": 80
+  },
+  "ultrasonic": {
+    "dx": 41.3,
+    "dy": 55.4,
+    "visible": 20104,
+    "side": "left",
+    "ly": 16,
+    "lx": 20
+  },
+  "light": {
+    "dx": 45.5,
+    "dy": 67.7,
+    "visible": 21361,
+    "side": "left",
+    "ly": 50,
+    "lx": 20
+  },
+  "touch": {
+    "dx": 58,
+    "dy": 41.8,
+    "visible": 229,
+    "side": "right",
+    "ly": 61.3,
+    "lx": 80
+  },
+  "frame": {
+    "dx": 48,
+    "dy": 68.8,
+    "visible": 39712,
+    "side": "left",
+    "ly": 84,
+    "lx": 20
+  },
+  "wiring": {
+    "dx": 60.8,
+    "dy": 23.1,
+    "visible": 3311,
+    "side": "right",
+    "ly": 16,
+    "lx": 80
+  }
+}
