@@ -28,8 +28,10 @@ export default function Hero() {
     window.clearTimeout(returnTimer.current)
     returnTimer.current = window.setTimeout(() => setActive(FULL.key), RETURN_MS)
   }
+  // Desktop: the view already follows hover, so a click jumps down to that part's section.
   const tap = (key) => {
     if (!canHover) setActive(key)
+    else if (!tune) document.getElementById(key)?.scrollIntoView()
   }
 
   const onStageClick = (e) => {
