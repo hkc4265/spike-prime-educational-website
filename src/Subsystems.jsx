@@ -7,6 +7,10 @@ const EXPLODERS = parts.filter((p) => p.explode)
 // stretch of the step (0 = top of the step, 1 = bottom) and stays apart after it.
 const SCRUB = [0.12, 0.62]
 const clamp = (x) => Math.min(1, Math.max(0, x))
+// As a part comes apart it also zooms, from the still's size to its exploded parts filling
+// this much of the pinned stage, but never past MAX_ZOOM (the videos are 800px wide).
+const FILL = { w: 0.9, h: 0.75 }
+const MAX_ZOOM = 1.9
 
 // A part's exploded-view video over its still on the pinned stage; scroll sets its frame.
 function StageVideo({ part, refs, on, onReady }) {
@@ -15,7 +19,7 @@ function StageVideo({ part, refs, on, onReady }) {
     <video
       ref={refs.video}
       className={on ? 'active' : ''}
-      src={part.explode.src}
+      src={part.explode.scrub}
       muted
       playsInline
       preload="auto"
@@ -66,6 +70,7 @@ export default function Subsystems() {
   const [active, setActive] = useState(parts[0].key)
   const steps = useRef([])
   const section = useRef(null)
+  const stage = useRef(null)
   const refs = useMemo(() => Object.fromEntries(EXPLODERS.map((p) => [p.key, { anchor: createRef(), video: createRef() }])), [])
   const [ready, setReady] = useState({}) // key -> its video has a frame to show
   const onReady = (key) => setReady((r) => (r[key] ? r : { ...r, [key]: true }))
@@ -89,6 +94,22 @@ export default function Subsystems() {
         const end = to ?? v.duration - 0.04
         const t = reduce ? (k >= 0.5 ? p.explode.timing.held : from) : from + (end - from) * k
         if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t
+
+        // zoom: grow about the exploded parts' centre and bring them to the stage's centre
+        const z = p.explode.zoom
+        const st = stage.current?.getBoundingClientRect()
+        const box = v.offsetParent?.getBoundingClientRect()
+        if (!z || !st || !box || !v.offsetWidth) continue
+        const ks = v.offsetWidth / p.explode.frame.w // video pixels -> screen pixels
+        const cx = (z.x + z.w / 2) * ks
+        const cy = (z.y + z.h / 2) * ks
+        // horizontally the picture's column (the stage also spans the gap); vertically the stage
+        const full = Math.min(MAX_ZOOM, Math.max(1, Math.min((box.width * FILL.w) / (z.w * ks), (st.height * FILL.h) / (z.h * ks))))
+        const kz = reduce ? (k >= 0.5 ? 1 : 0) : k
+        const dx = box.left + box.width / 2 - (box.left + v.offsetLeft + cx)
+        const dy = st.top + st.height / 2 - (box.top + v.offsetTop + cy)
+        v.style.transformOrigin = `${cx}px ${cy}px`
+        v.style.transform = `translate(${dx * kz}px, ${dy * kz}px) scale(${1 + (full - 1) * kz})`
       }
       raf = requestAnimationFrame(tick)
     }
@@ -117,7 +138,7 @@ export default function Subsystems() {
     <>
       <section className="bleed cream-2" id="subsystems" aria-labelledby="subsystems-title" ref={section}>
         <div className="story">
-          <div className="story-stage" aria-hidden="true">
+          <div className="story-stage" aria-hidden="true" ref={stage}>
             <div className="story-stage-images">
               {parts.map((p) => (
                 <img key={p.key} ref={refs[p.key]?.anchor} className={p.key === active && !videoOn(p.key) ? 'active' : ''} src={p.image} alt="" width="800" height="600" loading="lazy" decoding="async" />

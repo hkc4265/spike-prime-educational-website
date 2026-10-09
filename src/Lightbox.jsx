@@ -27,7 +27,8 @@ function ExplodeVideo({ view, open, style, onShown }) {
 
 // Full-screen viewer, as on the 4414 binder: all views stacked in one box, a tab bar along the
 // bottom picks which subsystem is isolated, and Esc or the close button leaves.
-// Parts with an exploded view come apart when their tab is picked.
+// Parts with an exploded view get an Explode button above the bar; picking another tab puts
+// an exploded part back together first.
 export default function Lightbox({ views, initialKey, onClose }) {
   const [tab, setTab] = useState(initialKey) // selected in the bar
   const [shown, setShown] = useState(initialKey) // on screen; trails `tab` while a part reassembles
@@ -36,6 +37,7 @@ export default function Lightbox({ views, initialKey, onClose }) {
   // flag, so a click can never let the next tab inherit "ready" for even one render.
   const [ready, setReady] = useState(null)
   const [playing, setPlaying] = useState({}) // key -> its exploded view is on screen
+  const [apart, setApart] = useState(null) // key the Explode button has taken apart
   const exploders = views.filter((v) => v.explode)
   const anyPlaying = Object.values(playing).some(Boolean)
   const closeBtn = useRef(null)
@@ -138,15 +140,21 @@ export default function Lightbox({ views, initialKey, onClose }) {
             />
           ))}
           {exploders.map((v, i) => (
-            <ExplodeVideo key={v.key} view={v} open={ready === v.key && tab === v.key} style={place(rects[i + 1])} onShown={onShown} />
+            <ExplodeVideo key={v.key} view={v} open={apart === v.key && ready === v.key && tab === v.key} style={place(rects[i + 1])} onShown={onShown} />
           ))}
         </div>
       </div>
 
+      {exploders.some((v) => v.key === tab) && (
+        <button className="lightbox-explode" type="button" aria-pressed={apart === tab} onClick={() => setApart((a) => (a === tab ? null : tab))}>
+          {apart === tab ? 'Put back together' : 'Explode'}
+        </button>
+      )}
+
       <div className="lightbox-tabs" role="tablist" aria-label="Subsystems" ref={tabs} style={indicator}>
         <span className="pill-indicator" aria-hidden="true" />
         {views.map((v) => (
-          <button key={v.key} className="pill" type="button" role="tab" aria-selected={v.key === tab} onClick={() => setTab(v.key)}>
+          <button key={v.key} className="pill" type="button" role="tab" aria-selected={v.key === tab} onClick={() => { setTab(v.key); setApart(null) }}>
             {v.title}
           </button>
         ))}

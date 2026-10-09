@@ -130,12 +130,13 @@ p, li { text-wrap: pretty; }
   max-width: var(--content-width); margin: 0 auto; padding: 0 40px;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px;
 }
-/* sticky makes the stage its own layer, so it carries the section colour for the video to darken
-   against. It also reaches across the column gap (same 72px as .story), because an exploded-view
-   video can overhang its still on the right; the picture itself keeps the column width. */
+/* A zoomed exploded view (Subsystems.jsx) is clipped to the stage, which reaches across the
+   72px column gap (same as .story) and fades out over it, so shadows trail off before the text. */
 .story-stage {
   position: sticky; top: 49px; height: calc(100dvh - 49px); display: flex; flex-direction: column; justify-content: center; align-items: center;
-  background: var(--cream-2); margin-right: -72px; padding-right: 72px;
+  overflow: hidden; margin-right: -72px; padding-right: 72px;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
 }
 .story-stage-images { position: relative; width: 100%; aspect-ratio: 4 / 3; }
 .story-stage-images img {
@@ -144,11 +145,10 @@ p, li { text-wrap: pretty; }
 }
 .story-stage-images img.active { opacity: 1; }
 /* exploded-view video: placed over its still by useOverlay (src/explode.js) and scrubbed by
-   scroll (Subsystems.jsx). Its white background drops out against the stage colour with darken,
-   so it can overflow the still's box. */
+   scroll (Subsystems.jsx). It is baked on --cream-2, so where it overhangs the still it matches. */
 .story-stage-images video {
   position: absolute; max-width: none; max-height: none; opacity: 0; z-index: 2;
-  mix-blend-mode: darken; transition: opacity 0.42s ease; pointer-events: none;
+  transition: opacity 0.42s ease; pointer-events: none;
 }
 .story-stage-images video.active { opacity: 1; }
 .story-steps { padding: 120px 0 104px; }
@@ -221,7 +221,7 @@ p, li { text-wrap: pretty; }
   .callout.is-active .callout-title { color: #fff; }
 }
 /* full-screen viewer, after the 4414 binder's lightbox. The background is solid cream (theirs is
-   94% + blur) because the exploded-view video drops its white background out with darken. */
+   94% + blur) because the exploded-view videos are baked on --cream and must match it. */
 .lightbox { position: fixed; inset: 0; z-index: 200; background: var(--cream); opacity: 0; transition: opacity 0.28s ease; }
 .lightbox.open { opacity: 1; }
 .lightbox-actions { position: absolute; top: 24px; right: 24px; z-index: 2; display: flex; gap: 10px; }
@@ -234,7 +234,7 @@ p, li { text-wrap: pretty; }
 .lightbox-close:hover, .lightbox-download:hover { background: rgba(0, 0, 0, 0.1); border-color: rgba(0, 0, 0, 0.1); color: var(--ink); }
 .lightbox-close:focus-visible, .lightbox-download:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 3px; }
 .lightbox-images {
-  position: absolute; inset: 5vh 5vw calc(5vh + 52px); container-type: size;
+  position: absolute; inset: 5vh 5vw calc(5vh + 96px); container-type: size;
   display: flex; align-items: center; justify-content: center;
 }
 .lightbox-stage {
@@ -244,7 +244,7 @@ p, li { text-wrap: pretty; }
 .lightbox-stage img { position: absolute; object-fit: contain; opacity: 0; transition: opacity 0.4s ease; }
 .lightbox-stage img.active { opacity: 1; }
 /* each video is placed inline (Lightbox.jsx) so its still area lands on the still */
-.lightbox-stage video { position: absolute; opacity: 0; mix-blend-mode: darken; transition: opacity 0.4s ease; }
+.lightbox-stage video { position: absolute; opacity: 0; transition: opacity 0.4s ease; }
 .lightbox-stage video.active { opacity: 1; }
 .lightbox-tabs {
   position: absolute; left: 50%; bottom: 24px; z-index: 1; transform: translateX(-50%);
@@ -252,6 +252,16 @@ p, li { text-wrap: pretty; }
   background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
   border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 999px;
 }
+/* Explode: the viewer's one action, centred just above the tab bar, styled like the selected pill */
+.lightbox-explode {
+  position: absolute; left: 50%; bottom: 81px; z-index: 1; transform: translateX(-50%);
+  padding: 9px 22px; border: 0; border-radius: 999px; background: var(--teal-darkest); color: #fff;
+  font: 600 11px/15px var(--sans); letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
+  cursor: pointer; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06); transition: background 0.18s ease, transform 0.18s ease;
+}
+.lightbox-explode:hover { background: var(--ink); }
+.lightbox-explode:active { transform: translateX(-50%) scale(0.98); }
+.lightbox-explode:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 3px; }
 .pill-indicator {
   position: absolute; left: 0; top: 0; width: var(--iw, 0); height: var(--ih, 0);
   transform: translate(var(--ix, 0), var(--iy, 0)); border-radius: 999px; background: var(--teal-darkest);
@@ -269,5 +279,5 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .hero-stage-images img, .story-stage-images img, .story-stage-images video,
   .leader-line, .callout, .callout-dot, .skip-link,
-  .lightbox, .lightbox-stage img, .lightbox-stage video, .pill, .pill-indicator { transition: none; }
+  .lightbox, .lightbox-stage img, .lightbox-stage video, .pill, .pill-indicator, .lightbox-explode { transition: none; }
 }
