@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { parts, FULL } from './parts.js'
+import Lightbox from './Lightbox.jsx'
 
 const RETURN_MS = 1200 // after the pointer leaves a callout, go back to the full robot
 
@@ -11,6 +12,7 @@ export default function Hero() {
   const [active, setActive] = useState(pinned || FULL.key)
   const [tune] = useState(() => new URLSearchParams(window.location.search).has('tune'))
   const [click, setClick] = useState(null)
+  const [lightbox, setLightbox] = useState(null) // key the full-screen view opened on
   const returnTimer = useRef(0)
 
   const images = useMemo(() => [FULL, ...parts], [])
@@ -34,6 +36,13 @@ export default function Hero() {
     else if (!tune) document.getElementById(key)?.scrollIntoView()
   }
 
+  // Clicking the robot itself opens the full-screen viewer on whatever it is showing, as on the 4414 binder.
+  const open = () => {
+    if (tune) return
+    window.clearTimeout(returnTimer.current)
+    setLightbox(active)
+  }
+
   const onStageClick = (e) => {
     if (!tune) return
     const r = e.currentTarget.getBoundingClientRect()
@@ -52,17 +61,25 @@ export default function Hero() {
         <div className="hero-stage">
           <div className={'hero-stage-inner' + (tune ? ' tuning' : '')} onClick={onStageClick}>
             <div className="hero-stage-images">
-              {images.map((im) => (
-                <img
-                  key={im.key}
-                  className={im.key === active ? 'active' : ''}
-                  src={im.image}
-                  alt={im.alt || im.title}
-                  decoding="async"
-                  loading={im.key === FULL.key ? 'eager' : 'lazy'}
-                  fetchPriority={im.key === FULL.key ? 'high' : 'low'}
-                />
-              ))}
+              {images.map((im) => {
+                const on = im.key === active
+                return (
+                  <img
+                    key={im.key}
+                    className={on ? 'active' : ''}
+                    src={im.image}
+                    alt={im.alt || im.title}
+                    decoding="async"
+                    loading={im.key === FULL.key ? 'eager' : 'lazy'}
+                    fetchPriority={im.key === FULL.key ? 'high' : 'low'}
+                    role={on ? 'button' : undefined}
+                    tabIndex={on && !tune ? 0 : -1}
+                    title={on && !tune ? 'Open full screen' : undefined}
+                    onClick={on ? open : undefined}
+                    onKeyDown={on ? (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open()) : undefined}
+                  />
+                )
+              })}
             </div>
 
             <svg className="hero-stage-leaders" aria-hidden="true">
@@ -114,6 +131,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      {lightbox && <Lightbox views={images} initialKey={lightbox} onClose={() => setLightbox(null)} />}
     </section>
   )
 }

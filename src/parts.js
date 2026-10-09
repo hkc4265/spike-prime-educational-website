@@ -9,6 +9,7 @@
 // Section fields:
 //   uses   what the subsystem does in a match
 //   specs  [label, value] rows; rows still at 'TODO' are facts only the builder knows and are hidden
+//   explode  optional exploded-view video, played by clicking the part (see src/explode.js)
 //   code   the SPIKE blocks behind it: src is extracted from the .llsp3 by `npm run code`
 import layout from './layout.json'
 
@@ -21,6 +22,15 @@ const meta = [
     line: 'SPIKE Prime hub mounted on the drive motors.',
     uses: 'The hub runs the program and reads every sensor. At the start of a match it sets up the drive motors, makes the opening move, then spins in place to search for the opponent.',
     specs: [['Drive motors', 'A + B'], ['Speed', '100%'], ['Stop mode', 'Brake'], ['Sensor ports', 'C, E, F']],
+    // Rendered with the stills' camera on a bigger canvas so the parts have room to fly apart;
+    // `frame` is where the 800x600 still sits inside the video (x/y in video pixels, and can be
+    // negative), so the two line up exactly.
+    // 6 s: assembled until 0.5, apart by 2, held apart until 4, back together by 5.5
+    explode: {
+      src: 'model/hub-explode.mp4',
+      frame: { w: 800, h: 792, x: 0, y: 192 },
+      timing: { apart: [0.48, 2.1], back: [4.0, 5.55], held: 3.0 },
+    },
     code: {
       src: 'code/opening.svg',
       title: 'Opening Sequence & Brainy Code',
@@ -35,6 +45,13 @@ const meta = [
     key: 'wheels',
     title: 'Wheels & Front Ball',
     line: 'Two independently driven wheels and a ball caster.',
+    // 5.2 s, ends apart: the other wheel and the ball fade, the left wheel stands on end and
+    // opens up its axle while the camera comes round to a level, head-on view
+    explode: {
+      src: 'model/wheels-explode.mp4',
+      frame: { w: 724, h: 592, x: -176, y: 31 },
+      timing: { apart: [0, null], held: 5.1 },
+    },
     uses: 'Each wheel has its own motor, so the bot can spin on the spot to search and drive straight to push. The front ball caster carries the nose with almost no friction.',
     specs: [['Wheel diameter', 'TODO'], ['Gearing', 'TODO']],
   },
@@ -42,7 +59,7 @@ const meta = [
     key: 'ultrasonic',
     title: 'Ultrasonic Sensor',
     line: 'Distance sensor facing forward at the front of the frame.',
-    uses: 'The eyes of the robot. While spinning, it watches for anything closer than 20 inches and, when it sees the opponent, sends the bot charging straight at it.',
+    uses: 'Faces forward and measures distance. While the bot spins, it watches for anything closer than 20 inches and, when it finds the opponent, sends the bot straight at it.',
     specs: [['Port', 'E'], ['Trigger distance', '< 20 in']],
     code: {
       src: 'code/ultrasonic.svg',
@@ -58,8 +75,8 @@ const meta = [
     key: 'light',
     title: 'Light Sensors',
     line: 'Two light sensors in black frames at the front corners.',
-    uses: 'They look down at the mat. The ring is dark with a white edge, so seeing white means the bot is about to drive out, and it backs up.',
-    specs: [['Port', 'C'], ['Edge colour', 'White']],
+    uses: 'They look down at the mat. Seeing white means the bot has reached the edge of the ring, so it backs up before it drives out.',
+    specs: [['Port', 'C'], ['Edge color', 'White']],
     code: {
       // Light Sensor Code.llsp3 currently holds the touch program, so this shows the full
       // program; switch to 'code/light.svg' after re-exporting and running `npm run code`.
@@ -67,10 +84,10 @@ const meta = [
       wide: true, // the whole program: scrolls sideways on phones
       title: 'Edge check (from the Full Sumo Code)',
       steps: [
-        'Inside the seek loop, check whether the colour sensor on port C sees white.',
+        'Inside the seek loop, check whether the color sensor on port C sees white.',
         'If it does, the bot is at the ring edge: move back 1 rotation.',
         'Broadcast Seek Sequence to start searching again.',
-        'The edge check also stops a charge, so the bot never pushes itself out.',
+        'The same white check also ends a charge early.',
       ],
     },
   },
@@ -84,9 +101,9 @@ const meta = [
       src: 'code/touch.svg',
       title: 'Touch Sensor Code',
       steps: [
-        'If the force sensor on port F is pressed…',
-        'move back 1 rotation,',
-        'then broadcast Seek Sequence to start searching again.',
+        'Check whether the force sensor on port F is pressed.',
+        'If it is, move back 1 rotation.',
+        'Broadcast Seek Sequence to start searching again.',
       ],
     },
   },
@@ -94,7 +111,7 @@ const meta = [
     key: 'frame',
     title: 'Frame',
     line: 'Flat black beam base that ties every assembly together.',
-    uses: 'A low, stiff base that holds the hub, motors and sensors in fixed positions, so the sensors always point the same way and pushes go straight into the frame.',
+    uses: 'A low, stiff base that holds the hub, motors and sensors in fixed positions, so the sensors always point the same way.',
     specs: [['Beams', 'TODO'], ['Overall size', 'TODO']],
   },
   {
@@ -112,7 +129,7 @@ export const parts = meta.map((m) => ({ ...m, image: `model/${m.key}.webp`, ...l
 export const PROGRAM = {
   key: 'program',
   title: 'Full Program',
-  uses: 'All of the pieces above in one program. Each behaviour is a broadcast, so the hub moves between them like a small state machine.',
+  uses: 'All of the pieces above in one program. Each behavior is a broadcast, so the hub moves between them like a small state machine.',
   code: {
     src: 'code/full.svg',
     wide: true,

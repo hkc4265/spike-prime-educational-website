@@ -4,12 +4,17 @@
   --cream-2: #f4f1e8;
   --ink: #1c2124;
   --ink-2: #4a5258;
-  --ink-3: #8a9197;
+  --ink-3: #697178; /* 4.7:1 on cream: small labels stay readable */
   --ink-4: #b7bcc1;
   --rule: #e2dfd3;
   --teal: #00b6ae;
   --teal-deep: #009093;
   --teal-darkest: #094a58;
+  --teal-text: #00787a; /* teal for small text (AA on cream) */
+  --paper: #fffefb;
+  --sans: 'Archivo Variable', system-ui, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+  --radius: 12px; /* containers; interactive pills are fully round */
   --content-width: min(1280px, 92vw);
   --content-wide: min(1760px, 94vw);
 }
@@ -17,12 +22,20 @@
 html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0; overflow-x: clip; background: var(--cream); color: var(--ink);
-  font: 16px/1.55 -apple-system, BlinkMacSystemFont, system-ui, Inter, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--ink); text-decoration: none; }
 a:hover { color: var(--teal-deep); }
+a:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 200; padding: 10px 16px;
+  background: var(--ink); color: var(--cream); border-radius: 999px; font-weight: 600; transition: top 0.2s ease;
+}
+.skip-link:focus { top: 10px; color: var(--cream); }
 .bleed { width: 100%; }
 .bleed.cream { background: var(--cream); }
 
@@ -42,6 +55,7 @@ a:hover { color: var(--teal-deep); }
 .nav-links { display: flex; gap: 28px; }
 .nav-links a { color: var(--ink-2); }
 .nav-links a:hover { color: var(--teal-deep); }
+.nav-links a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--teal); }
 
 /* hero */
 .hero {
@@ -49,10 +63,10 @@ a:hover { color: var(--teal-deep); }
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   padding: 56px 40px 24px; text-align: center; overflow: hidden;
 }
-.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-deep); margin-bottom: 8px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-text); margin-bottom: 8px; }
 .hero h1 {
-  font-style: italic; font-weight: 900; font-size: clamp(40px, 5.5vw, 68px);
-  line-height: 1.05; letter-spacing: 0.01em; margin: 0 0 14px;
+  font-style: italic; font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 5.5vw, 68px);
+  line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 14px; padding-right: 0.08em; /* italic overhang */
 }
 .hero-stage { width: 100%; max-width: var(--content-wide); margin: 0 auto 8px; }
 .hero-stage-inner { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 72vh; margin: 0 auto; }
@@ -62,6 +76,9 @@ a:hover { color: var(--teal-deep); }
   opacity: 0; z-index: 1; transition: opacity 0.42s ease; pointer-events: none;
 }
 .hero-stage-images img.active { opacity: 1; z-index: 2; }
+/* clicking the robot opens the full-screen viewer (src/Lightbox.jsx) */
+.hero-stage-images img.active[role='button'] { pointer-events: auto; cursor: zoom-in; }
+.hero-stage-images img:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 4px; border-radius: var(--radius); }
 .hero-stage-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 3; }
 
 .leader-line { stroke: var(--ink-4); stroke-width: 1; opacity: 0.55; transition: stroke 0.45s ease, opacity 0.45s ease, stroke-width 0.45s ease; }
@@ -87,7 +104,7 @@ a:hover { color: var(--teal-deep); }
   position: absolute; left: var(--dx); top: var(--dy); width: 10px; height: 10px; margin: -5px 0 0 -5px;
   border-radius: 50%; border: 1.5px solid currentColor; background: var(--cream);
   pointer-events: auto; cursor: pointer;
-  transition: background 0.45s ease, transform 0.45s ease, border-color 0.45s ease;
+  transition: background 0.45s ease, transform 0.45s ease, border-color 0.45s ease, opacity 0.45s ease;
 }
 .callout:hover, .callout:focus-visible, .callout.is-active { color: var(--teal-deep); outline: none; }
 .callout:hover .callout-dot, .callout:focus-visible .callout-dot, .callout.is-active .callout-dot {
@@ -107,44 +124,80 @@ a:hover { color: var(--teal-deep); }
 .hero-stage-inner.tuning { cursor: crosshair; outline: 1px dashed rgba(0, 182, 174, 0.4); }
 .tune-readout { position: absolute; left: 8px; bottom: 8px; z-index: 6; font-size: 12px; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; }
 
-/* subsystem sections: isolated render (sticky) beside the write-up, sides alternate */
+/* subsystems: one scroll story, the robot pinned on the left switches to the part being read */
 .bleed.cream-2 { background: var(--cream-2); }
-.subs, .program { max-width: var(--content-width); margin: 0 auto; padding: 0 40px; }
-.sub {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start;
-  padding: 96px 0; border-top: 1px solid var(--rule); scroll-margin-top: 49px;
+.story {
+  max-width: var(--content-width); margin: 0 auto; padding: 0 40px;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px;
 }
-.sub:first-child { border-top: 0; }
-.sub-flip .sub-media { order: 2; }
-.sub-media { position: sticky; top: 89px; }
-.sub-media img { width: 100%; }
-.sub h2, .program h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; line-height: 1.1; margin: 0 0 16px; }
-.sub-uses { font-size: 17px; color: var(--ink-2); margin: 0 0 28px; max-width: 60ch; }
+/* sticky makes the stage its own layer, so it carries the section colour for the video to darken
+   against. It also reaches across the column gap (same 72px as .story), because an exploded-view
+   video can overhang its still on the right; the picture itself keeps the column width. */
+.story-stage {
+  position: sticky; top: 49px; height: calc(100dvh - 49px); display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background: var(--cream-2); margin-right: -72px; padding-right: 72px;
+}
+.story-stage-images { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+.story-stage-images img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  opacity: 0; transition: opacity 0.42s ease;
+}
+.story-stage-images img.active { opacity: 1; }
+/* exploded-view video: placed over its still by useOverlay (src/explode.js) and scrubbed by
+   scroll (Subsystems.jsx). Its white background drops out against the stage colour with darken,
+   so it can overflow the still's box. */
+.story-stage-images video {
+  position: absolute; max-width: none; max-height: none; opacity: 0; z-index: 2;
+  mix-blend-mode: darken; transition: opacity 0.42s ease; pointer-events: none;
+}
+.story-stage-images video.active { opacity: 1; }
+.story-steps { padding: 120px 0 104px; }
+.story-head { padding-bottom: 40px; }
+.step {
+  min-height: 70dvh; padding: 72px 0; border-top: 1px solid var(--rule); scroll-margin-top: 49px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.step-media { display: none; }
 
-.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; margin: 0 0 32px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
-.specs div { background: var(--cream); padding: 12px 16px; }
-.specs dt { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
-.specs dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; color: var(--teal-darkest); }
+.story-head h2, .program h2 {
+  font-size: clamp(34px, 4.2vw, 54px); font-weight: 800; font-stretch: 108%;
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px;
+}
+.step h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; font-stretch: 105%; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 14px; }
+.lede { font-size: 17px; color: var(--ink-2); margin: 0 0 28px; max-width: 60ch; }
 
-.code-card { margin: 0; background: #fff; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
-.code-card-title { padding: 12px 18px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-deep); border-bottom: 1px solid var(--rule); }
-.code-card-blocks { display: block; padding: 20px; background: #f7f8fa; cursor: zoom-in; }
+/* one tile per spec: label over a mono value */
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 0 0 32px; }
+.specs div { background: var(--paper); border-radius: var(--radius); padding: 14px 16px 16px; }
+.specs dt { font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.specs dd { margin: 4px 0 0; font: 600 18px/1.3 var(--mono); font-variant-numeric: tabular-nums; color: var(--teal-darkest); }
+
+.code-card { margin: 0; background: var(--paper); border-radius: var(--radius); overflow: hidden; }
+.code-card-title { padding: 16px 20px 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.code-card-blocks { display: block; padding: 16px 20px 20px; cursor: zoom-in; }
 .code-card-blocks img { width: auto; }
-.code-steps { margin: 0; padding: 18px 18px 18px 40px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 15px; }
+.code-card-blocks:focus-visible { outline-offset: -4px; }
+.code-steps { margin: 0; padding: 18px 20px 20px 42px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 15px; }
 .code-steps li + li { margin-top: 6px; }
 
-.program { padding-top: 96px; padding-bottom: 120px; }
+.program { max-width: var(--content-width); margin: 0 auto; padding: 104px 40px 128px; border-top: 1px solid var(--rule); }
 #program { scroll-margin-top: 49px; }
+
+/* below ~900px there is no room for the pinned robot: each step shows its own render */
+@media (max-width: 900px) {
+  .story { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .story-stage { display: none; }
+  .step-media { display: block; width: 100%; max-width: 480px; margin: 0 auto 24px; }
+  .step { min-height: 0; padding: 56px 0; }
+  .story-steps { padding: 72px 0 56px; }
+}
 
 /* phone: model on top, callouts become pills underneath (no hover, no leader lines) */
 @media (max-width: 720px) {
-  .subs, .program { padding: 0 22px; }
-  .sub { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 56px 0; }
-  .sub-flip .sub-media { order: 0; }
-  .sub-media { position: static; max-width: 480px; margin: 0 auto; }
+  .story { padding: 0 22px; }
+  .program { padding: 56px 22px 72px; }
   .code-card-blocks { overflow-x: auto; }
   .code-card-blocks.is-wide img { width: 640px; max-width: none; }
-  .program { padding-top: 56px; padding-bottom: 72px; }
   .nav-inner { padding: 14px 22px; }
   .nav-sub { display: none; }
   .hero { min-height: 0; justify-content: flex-start; padding: 40px 22px 32px; overflow: visible; }
@@ -167,6 +220,54 @@ a:hover { color: var(--teal-deep); }
   .callout.is-active .callout-label, .callout-full.is-active .callout-label { background: var(--teal); border-color: var(--teal); color: #fff; }
   .callout.is-active .callout-title { color: #fff; }
 }
+/* full-screen viewer, after the 4414 binder's lightbox. The background is solid cream (theirs is
+   94% + blur) because the exploded-view video drops its white background out with darken. */
+.lightbox { position: fixed; inset: 0; z-index: 200; background: var(--cream); opacity: 0; transition: opacity 0.28s ease; }
+.lightbox.open { opacity: 1; }
+.lightbox-actions { position: absolute; top: 24px; right: 24px; z-index: 2; display: flex; gap: 10px; }
+.lightbox-close, .lightbox-download {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.06); background: rgba(0, 0, 0, 0.06);
+  color: var(--ink); font: 400 22px/1 var(--sans); cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+}
+.lightbox-download { font-size: 20px; font-weight: 600; }
+.lightbox-close:hover, .lightbox-download:hover { background: rgba(0, 0, 0, 0.1); border-color: rgba(0, 0, 0, 0.1); color: var(--ink); }
+.lightbox-close:focus-visible, .lightbox-download:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 3px; }
+.lightbox-images {
+  position: absolute; inset: 5vh 5vw calc(5vh + 52px); container-type: size;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox-stage {
+  position: relative; aspect-ratio: var(--box-w) / var(--box-h);
+  width: min(100cqw, calc(100cqh * var(--box-w) / var(--box-h)));
+}
+.lightbox-stage img { position: absolute; object-fit: contain; opacity: 0; transition: opacity 0.4s ease; }
+.lightbox-stage img.active { opacity: 1; }
+/* each video is placed inline (Lightbox.jsx) so its still area lands on the still */
+.lightbox-stage video { position: absolute; opacity: 0; mix-blend-mode: darken; transition: opacity 0.4s ease; }
+.lightbox-stage video.active { opacity: 1; }
+.lightbox-tabs {
+  position: absolute; left: 50%; bottom: 24px; z-index: 1; transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 4px; max-width: calc(100vw - 48px); overflow-x: auto;
+  background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 999px;
+}
+.pill-indicator {
+  position: absolute; left: 0; top: 0; width: var(--iw, 0); height: var(--ih, 0);
+  transform: translate(var(--ix, 0), var(--iy, 0)); border-radius: 999px; background: var(--teal-darkest);
+  transition: transform 0.28s cubic-bezier(0.16, 0.84, 0.24, 1), width 0.28s cubic-bezier(0.16, 0.84, 0.24, 1), height 0.28s cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+.pill {
+  position: relative; z-index: 1; padding: 8px 20px; border: 0; border-radius: 999px; background: transparent;
+  font: 600 11px/15px var(--sans); letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink-2); cursor: pointer; transition: color 0.18s ease;
+}
+.pill:hover { color: var(--ink); }
+.pill[aria-selected='true'] { color: #fff; }
+.pill:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-stage-images img, .leader-line, .callout, .callout-dot { transition: none; }
+  .hero-stage-images img, .story-stage-images img, .story-stage-images video,
+  .leader-line, .callout, .callout-dot, .skip-link,
+  .lightbox, .lightbox-stage img, .lightbox-stage video, .pill, .pill-indicator { transition: none; }
 }

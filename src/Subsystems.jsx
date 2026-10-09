@@ -1,5 +1,28 @@
-import React from 'react'
+import React, { createRef, useEffect, useMemo, useRef, useState } from 'react'
 import { parts, PROGRAM } from './parts.js'
+import { useOverlay } from './explode.js'
+
+const EXPLODERS = parts.filter((p) => p.explode)
+// While the middle of the viewport moves through a part's step, it comes apart over this
+// stretch of the step (0 = top of the step, 1 = bottom) and stays apart after it.
+const SCRUB = [0.12, 0.62]
+const clamp = (x) => Math.min(1, Math.max(0, x))
+
+// A part's exploded-view video over its still on the pinned stage; scroll sets its frame.
+function StageVideo({ part, refs, on, onReady }) {
+  useOverlay(refs.video, refs.anchor, part.explode.frame)
+  return (
+    <video
+      ref={refs.video}
+      className={on ? 'active' : ''}
+      src={part.explode.src}
+      muted
+      playsInline
+      preload="auto"
+      onLoadedData={() => onReady(part.key)}
+    />
+  )
+}
 
 const shown = (specs = []) => specs.filter(([, v]) => v !== 'TODO')
 
@@ -17,46 +40,109 @@ function CodeCard({ code }) {
   )
 }
 
-function Section({ part, index }) {
+function Step({ part, stepRef }) {
   const specs = shown(part.specs)
   return (
-    <section className={'sub' + (index % 2 ? ' sub-flip' : '')} id={part.key}>
-      <div className="sub-media">
-        <img src={part.image} alt={part.title} width="800" height="600" loading="lazy" decoding="async" />
-      </div>
-      <div className="sub-body">
-        <div className="eyebrow">Subsystem {String(index + 1).padStart(2, '0')}</div>
-        <h2>{part.title}</h2>
-        <p className="sub-uses">{part.uses}</p>
-        {specs.length > 0 && (
-          <dl className="specs">
-            {specs.map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-        )}
-        {part.code && <CodeCard code={part.code} />}
-      </div>
-    </section>
+    <article className="step" id={part.key} data-key={part.key} ref={stepRef}>
+      {/* phones have no pinned stage, so each step carries its own render */}
+      <img className="step-media" src={part.image} alt={part.title} width="800" height="600" loading="lazy" decoding="async" />
+      <h3>{part.title}</h3>
+      <p className="lede">{part.uses}</p>
+      {specs.length > 0 && (
+        <dl className="specs">
+          {specs.map(([k, v]) => (
+            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      )}
+      {part.code && <CodeCard code={part.code} />}
+    </article>
   )
 }
 
+// Scroll story, as on the 4414 binder: the robot stays pinned on the left and shows
+// whichever subsystem is being read on the right.
 export default function Subsystems() {
+  const [active, setActive] = useState(parts[0].key)
+  const steps = useRef([])
+  const section = useRef(null)
+  const refs = useMemo(() => Object.fromEntries(EXPLODERS.map((p) => [p.key, { anchor: createRef(), video: createRef() }])), [])
+  const [ready, setReady] = useState({}) // key -> its video has a frame to show
+  const onReady = (key) => setReady((r) => (r[key] ? r : { ...r, [key]: true }))
+  const videoOn = (key) => key === active && ready[key]
+
+  // Scroll drives the exploded views: each frame, while the section is on screen, work out how
+  // far the viewport's middle is through each such step and seek its video to match. It writes
+  // straight to the video elements, so scrolling never re-renders React.
+  useEffect(() => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    const tick = () => {
+      const mid = window.innerHeight / 2
+      for (const p of EXPLODERS) {
+        const v = refs[p.key].video.current
+        const step = steps.current[parts.indexOf(p)]
+        if (!v || !step || !v.duration) continue
+        const r = step.getBoundingClientRect()
+        let k = clamp(((mid - r.top) / r.height - SCRUB[0]) / (SCRUB[1] - SCRUB[0]))
+        const [from, to] = p.explode.timing.apart
+        const end = to ?? v.duration - 0.04
+        const t = reduce ? (k >= 0.5 ? p.explode.timing.held : from) : from + (end - from) * k
+        if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf)
+      if (e.isIntersecting) raf = requestAnimationFrame(tick)
+    })
+    io.observe(section.current)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [refs])
+
+  useEffect(() => {
+    // A step is "being read" while it crosses the middle band of the viewport.
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.dataset.key)),
+      { rootMargin: '-45% 0px -45% 0px' },
+    )
+    steps.current.forEach((el) => el && io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
   return (
     <>
-      <div className="bleed cream-2" id="subsystems">
-        <div className="subs">
-          {parts.map((p, i) => <Section key={p.key} part={p} index={i} />)}
+      <section className="bleed cream-2" id="subsystems" aria-labelledby="subsystems-title" ref={section}>
+        <div className="story">
+          <div className="story-stage" aria-hidden="true">
+            <div className="story-stage-images">
+              {parts.map((p) => (
+                <img key={p.key} ref={refs[p.key]?.anchor} className={p.key === active && !videoOn(p.key) ? 'active' : ''} src={p.image} alt="" width="800" height="600" loading="lazy" decoding="async" />
+              ))}
+              {EXPLODERS.map((p) => (
+                <StageVideo key={p.key} part={p} refs={refs[p.key]} on={videoOn(p.key)} onReady={onReady} />
+              ))}
+            </div>
+          </div>
+          <div className="story-steps">
+            <header className="story-head">
+              <h2 id="subsystems-title">Subsystems</h2>
+              <p className="lede">Each part of the robot, what it does in a match, and the code that drives it.</p>
+            </header>
+            {parts.map((p, i) => <Step key={p.key} part={p} stepRef={(el) => (steps.current[i] = el)} />)}
+          </div>
         </div>
-      </div>
-      <div className="bleed cream" id={PROGRAM.key}>
-        <section className="program">
-          <div className="eyebrow">Code</div>
-          <h2>{PROGRAM.title}</h2>
-          <p className="sub-uses">{PROGRAM.uses}</p>
+      </section>
+      <section className="bleed cream-2" id={PROGRAM.key} aria-labelledby="program-title">
+        <div className="program">
+          <h2 id="program-title">{PROGRAM.title}</h2>
+          <p className="lede">{PROGRAM.uses}</p>
           <CodeCard code={PROGRAM.code} />
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   )
 }
