@@ -5,7 +5,7 @@ import '@fontsource-variable/archivo/wdth-italic.css'
 import '@fontsource-variable/jetbrains-mono'
 import Hero from './Hero.jsx'
 import Subsystems from './Subsystems.jsx'
-import Nav from './Nav.jsx'
+import Nav, { PAGE_LINKS } from './Nav.jsx'
 import './styles.css'
 
 const NAV = [
@@ -35,7 +35,7 @@ function App() {
   return (
     <div className="page">
       <a className="skip-link" href="#main">Skip to content</a>
-      <Nav links={[...NAV.map(([id, label]) => [`#${id}`, label]), ['learn.html', 'Learn']]} current={`#${current}`} home="#hero" />
+      <Nav links={[...NAV.map(([id, label]) => [`#${id}`, label]), ...PAGE_LINKS]} current={`#${current}`} home="#hero" />
       <main id="main">
         <Hero />
         <Subsystems />

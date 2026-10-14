@@ -376,6 +376,73 @@ p, li { text-wrap: pretty; }
   .nav-links { gap: 18px; }
 }
 
+/* rules page (rules.html): one column of blocks, each laid out for what it holds */
+.rules { max-width: var(--content-width); margin: 0 auto; padding: 24px 40px 104px; }
+.rules-block { padding: 64px 0; border-top: 1px solid var(--rule); }
+.rules-block:first-child { border-top: 0; }
+.rules-block h2 {
+  font-size: clamp(28px, 3vw, 40px); font-weight: 800; font-stretch: 108%;
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px;
+}
+.rules-block .specs { max-width: 640px; margin: 0; }
+.rules-block .specs dd { white-space: nowrap; }
+.rules-block > .lede:last-child { margin-bottom: 0; }
+
+.rules-start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.rules-steps { margin: 0; padding-left: 22px; color: var(--ink-2); font-size: 17px; }
+.rules-steps li + li { margin-top: 12px; }
+.ring-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ring { margin: 0; background: var(--paper); border-radius: var(--radius); padding: 16px 16px 14px; }
+.ring svg { display: block; width: 100%; height: auto; }
+.ring figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; text-align: center; }
+.ring-edge { fill: #fff; stroke: var(--rule); stroke-width: 1; }
+.ring-mat { fill: var(--ink); }
+.ring-bot { fill: var(--ink-3); }
+.ring-bot.is-ours { fill: var(--teal); }
+.ring-ghost { fill: none; stroke: var(--teal); stroke-width: 2; stroke-dasharray: 3 3; }
+.ring-front { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ring-front.is-theirs { stroke: var(--ink-3); }
+.ring-path { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dasharray: 6 5; stroke-linecap: round; }
+.ring-head { fill: var(--teal); }
+
+/* the four phases read left to right, in match order */
+.phases { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.phase { display: flex; flex-direction: column; background: var(--paper); border-radius: var(--radius); padding: 20px 22px 22px; }
+.phase h3 { font-size: 22px; font-weight: 800; font-stretch: 105%; margin: 0 0 8px; }
+.phase p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+.phase .phase-when { margin-bottom: 6px; font: 500 13px/1.4 var(--mono); color: var(--teal-text); }
+.phase .phase-sensor { font: 600 13px/1.4 var(--mono); color: var(--teal-darkest); }
+.phase .phase-tip { padding-top: 12px; border-top: 1px solid var(--rule); }
+.phase-tip strong { color: var(--ink); }
+.phase .phase-links { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; font-weight: 600; }
+.phase-links a { color: var(--teal-text); }
+.phase-links a:hover { color: var(--ink); }
+
+.rules-tournament { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; align-items: start; }
+.rules-tournament p { margin: 0 0 14px; color: var(--ink-2); font-size: 17px; max-width: 60ch; }
+.checklist { background: var(--paper); border-radius: var(--radius); padding: 22px 26px 24px; }
+.checklist h3 { font-size: 17px; font-weight: 700; margin: 0 0 10px; }
+.checklist ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+.checklist li + li { margin-top: 8px; }
+.rules-note { margin: 0; padding-top: 32px; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: 14px; max-width: 80ch; }
+.rules-note a { color: var(--teal-text); }
+
+@media (max-width: 1100px) {
+  .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .rules-start, .rules-tournament { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 720px) {
+  .rules { padding: 8px 22px 72px; }
+  .rules-block { padding: 48px 0; }
+  .rules-block .specs dd { font-size: 15px; }
+  .phases { grid-template-columns: minmax(0, 1fr); }
+  .ring-pair { gap: 10px; }
+  .ring { padding: 10px 10px 12px; }
+  .nav-links { gap: 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-stage-images img, .story-stage-images img, .story-stage-images video,
   .leader-line, .callout, .callout-dot, .skip-link,

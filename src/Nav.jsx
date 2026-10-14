@@ -1,6 +1,18 @@
 import React from 'react'
 
-// Sticky top bar shared by the binder and the learn page. `links` are [href, label] pairs;
+// The binder's sections as seen from another page, and the separate pages. The binder itself
+// links its sections by #hash so it can mark the one being read.
+export const BINDER_LINKS = [
+  ['index.html#hero', 'Robot'],
+  ['index.html#subsystems', 'Subsystems'],
+  ['index.html#program', 'Code'],
+]
+export const PAGE_LINKS = [
+  ['rules.html', 'Rules'],
+  ['learn.html', 'Learn'],
+]
+
+// Sticky top bar shared by every page. `links` are [href, label] pairs;
 // the one whose href equals `current` is underlined. `home` is where the brand links.
 export default function Nav({ links, current, home = 'index.html' }) {
   return (

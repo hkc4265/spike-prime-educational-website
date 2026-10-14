@@ -10,10 +10,10 @@ The binder already covers how this robot works: hero, subsystems (hub and motors
 ## 1. Rules of the match
 A compact spec-style card: wait 3 s; legal first move (an arc at least as wide as the robot, or touch the white line and then spin); win by pushing the opponent out of the ring; 1 ft x 1 ft and 2 lb maximum, all LEGO.
 
-**Open question:** the sources conflict. The deck has the arc-start rule and AtomicEagles has the size and weight limits. Confirm which rulebook the event uses.
+**Status: built (2026-10-14) as `rules.html`**, combining both sources. Ring size, match length and rounds are left to the event.
 
 ## 2. How a match plays out
-Atomic Eagles' four phases: Opening, Seek, Defend, Attack. Show them as a timeline and link each phase to the subsystem that handles it (Opening to the opening sequence, Seek and Attack to the ultrasonic sensor, Defend to the light sensors). Reuses the existing code walkthroughs.
+Atomic Eagles' four phases: Opening, Seek, Defend, Attack. Show them as a timeline and link each phase to the subsystem that handles it (Opening to the opening sequence, Seek and Attack to the ultrasonic sensor, Defend to the light sensors). Reuses the existing code walkthroughs. **Status: built on `rules.html` with links to the binder and learn path.**
 
 ## 3. Build-to-learn path for teachers / students
 Turn the deck's numbered challenges into a lesson track: drive 10 in, turn 90 degrees, stop at the white line, charge within 15 cm, broadcast, variables, My Blocks, maze, then the final full-code spec. Include times from the speaker notes. **Status: built (2026-10-14) as `learn.html`, challenges 1-8.** Not used yet: the deck's maze and My Blocks challenges (possible stretch goals).
@@ -26,6 +26,7 @@ Turn the deck's numbered challenges into a lesson track: drive 10 in, turn 90 de
 - Could be illustrated with the exploded renders.
 
 ## 5. Tournament day
+**Partly built:** `rules.html` has double elimination, reading Challonge and a pre-match checklist. A fuller tournament-day page is still open.
 Double elimination explained, how to read a Challonge bracket (gray is a loss, orange is a win), pre-match checklist (clean wheels, battery, choose an opening; AtomicEagles suggests keeping several opening programs ready for different opponents).
 
 ## 6. What's next

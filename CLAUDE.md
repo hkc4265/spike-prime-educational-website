@@ -13,7 +13,8 @@ Vite + React single page documenting a LEGO SPIKE Prime sumo robot, styled on FR
 - Text, specs and code walkthroughs: `src/parts.js` (spec rows set to `'TODO'` are hidden)
 - Hero with callouts: `src/Hero.jsx` (`?tune` in the URL to place callout dots)
 - Subsystem scroll story + full program: `src/Subsystems.jsx`
-- Student learn path (`learn.html`, entry `src/learn-page.jsx`): page `src/Learn.jsx`, challenge text in `src/challenges.js`. Shared nav: `src/Nav.jsx`
+- Student learn path (`learn.html`, entry `src/learn-page.jsx`): page `src/Learn.jsx`, challenge text in `src/challenges.js`. Shared nav and page list: `src/Nav.jsx`
+- Rules and match play (`rules.html`, entry `src/rules-page.jsx`): page `src/Rules.jsx`, text in `src/rules.js`
 - Ideas for future sections: `docs/ideas/site-additions.md`
 
 ## Design
