@@ -5,6 +5,7 @@ import '@fontsource-variable/archivo/wdth-italic.css'
 import '@fontsource-variable/jetbrains-mono'
 import Hero from './Hero.jsx'
 import Subsystems from './Subsystems.jsx'
+import Nav from './Nav.jsx'
 import './styles.css'
 
 const NAV = [
@@ -34,19 +35,7 @@ function App() {
   return (
     <div className="page">
       <a className="skip-link" href="#main">Skip to content</a>
-      <nav className="nav">
-        <div className="nav-inner">
-          <a className="nav-brand" href="#hero">
-            <span className="nav-mark">SPIKE</span>
-            <span className="nav-sub">Sumo Bot Binder</span>
-          </a>
-          <div className="nav-links">
-            {NAV.map(([id, label]) => (
-              <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined}>{label}</a>
-            ))}
-          </div>
-        </div>
-      </nav>
+      <Nav links={[...NAV.map(([id, label]) => [`#${id}`, label]), ['learn.html', 'Learn']]} current={`#${current}`} home="#hero" />
       <main id="main">
         <Hero />
         <Subsystems />

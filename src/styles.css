@@ -276,8 +276,109 @@ p, li { text-wrap: pretty; }
 .pill[aria-selected='true'] { color: #fff; }
 .pill:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
 
+/* learn page (learn.html): challenge list pinned on the left, one challenge after another on the right */
+.learn-head-inner { max-width: var(--content-width); margin: 0 auto; padding: 72px 40px 56px; }
+.learn-head h1 {
+  font-style: italic; font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 16px; padding-right: 0.08em;
+}
+.learn-head .lede { margin: 0; }
+.learn {
+  max-width: var(--content-width); margin: 0 auto; padding: 0 40px;
+  display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 72px;
+}
+.learn-aside { position: sticky; top: 49px; align-self: start; padding: 56px 0; }
+.path ol { list-style: none; margin: 0; padding: 0; }
+.path li > a {
+  display: flex; align-items: baseline; gap: 12px; padding: 7px 12px; border-radius: var(--radius);
+  font-size: 15px; line-height: 1.35; color: var(--ink-2); transition: background 0.18s ease, color 0.18s ease;
+}
+.path li > a:hover { background: var(--paper); color: var(--ink); }
+.path li > a[aria-current] { background: var(--paper); color: var(--ink); font-weight: 600; }
+.path-num { flex: 0 0 1.4em; font: 600 13px/1 var(--mono); color: var(--teal-text); }
+.path-tag { margin-left: auto; padding-left: 8px; font-size: 12px; font-weight: 600; color: var(--teal-text); }
+
+.learn-main { padding: 56px 0 104px; min-width: 0; }
+.before { background: var(--paper); border-radius: var(--radius); padding: 24px 28px; scroll-margin-top: 73px; }
+.before h2 { font-size: 20px; font-weight: 800; margin: 0 0 8px; }
+.before ol { margin: 0; padding-left: 22px; color: var(--ink-2); }
+.before li + li { margin-top: 6px; }
+
+.challenge { margin-top: 72px; padding-top: 64px; border-top: 1px solid var(--rule); scroll-margin-top: 49px; }
+.challenge-meta { display: flex; gap: 20px; margin: 0 0 10px; font: 500 13px/1.4 var(--mono); color: var(--teal-text); }
+.challenge-meta span + span { color: var(--ink-3); }
+.challenge h2 {
+  font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; font-stretch: 108%;
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 14px;
+}
+.challenge h3 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+
+/* the finished blocks beside the order to drag them in */
+.build { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 40px; align-items: start; margin: 0 0 32px; }
+.build.is-wide { grid-template-columns: minmax(0, 1fr); }
+/* the full program is wider than the column: keep it readable and let it scroll sideways */
+.build .code-card-blocks.is-wide { overflow-x: auto; }
+.build .code-card-blocks.is-wide img { max-width: none; }
+.build-from { margin: 0 0 4px; padding: 10px 14px; background: var(--paper); border-radius: var(--radius); color: var(--ink-2); font-size: 15px; }
+.build-steps ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.build-steps li { counter-increment: step; display: grid; grid-template-columns: 1.6em minmax(0, 1fr); column-gap: 8px; row-gap: 2px; padding: 12px 0; }
+.build-steps li + li { border-top: 1px solid var(--rule); }
+.build-steps li::before { content: counter(step); grid-row: span 2; font: 600 13px/1.6 var(--mono); color: var(--teal-text); }
+.block-name { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/1.5 var(--mono); color: var(--ink); }
+.block-chip { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; }
+.block-note { font-size: 15px; color: var(--ink-2); }
+.block-where { font-weight: 600; color: var(--ink); }
+
+/* a short explainer before the build, plain prose between the numbers and the blocks */
+.concept { margin: 0 0 32px; max-width: 70ch; }
+.concept p { margin: 0; color: var(--ink-2); }
+.challenge-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+.challenge-notes section { background: var(--paper); border-radius: var(--radius); padding: 20px 24px 22px; }
+.challenge-notes p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.done-toggle {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 8px 18px 8px 14px;
+  border: 1px solid var(--rule); border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.done-toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--teal-deep); cursor: pointer; }
+.done-toggle:hover { border-color: var(--teal); }
+.done-toggle:has(input:checked) { background: var(--teal-darkest); border-color: var(--teal-darkest); color: #fff; }
+.done-toggle:has(input:focus-visible) { outline: 2px solid var(--teal-text); outline-offset: 3px; }
+.done-toggle:active { transform: scale(0.98); }
+
+.stuck { background: var(--paper); border-radius: var(--radius); }
+.stuck summary { padding: 16px 24px; font-weight: 700; cursor: pointer; }
+.stuck summary:focus-visible { outline: 2px solid var(--teal-text); outline-offset: -2px; border-radius: var(--radius); }
+.stuck dl { margin: 0; padding: 0 24px 8px; }
+.stuck dt { font-weight: 600; }
+.stuck dd { margin: 2px 0 14px; color: var(--ink-2); font-size: 15px; }
+.further { margin: 24px 0 0; color: var(--ink-2); max-width: 70ch; }
+.further strong { color: var(--ink); }
+.next-link {
+  display: inline-flex; margin-top: 28px; padding: 9px 20px; border-radius: 999px;
+  background: var(--teal-darkest); color: #fff; font-weight: 600; font-size: 14px; transition: background 0.18s ease;
+}
+.next-link:hover { background: var(--ink); color: #fff; }
+.next-link:active { transform: scale(0.98); }
+
+@media (max-width: 900px) {
+  .learn { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .learn-aside { position: static; padding: 40px 0 0; }
+  .learn-main { padding-top: 32px; }
+}
+@media (max-width: 720px) {
+  .learn-head-inner { padding: 48px 22px 40px; }
+  .learn { padding: 0 22px; }
+  .build { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .challenge-notes { grid-template-columns: minmax(0, 1fr); }
+  .challenge .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .before { padding: 20px 22px; }
+  .nav-links { gap: 18px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-stage-images img, .story-stage-images img, .story-stage-images video,
   .leader-line, .callout, .callout-dot, .skip-link,
-  .lightbox, .lightbox-stage img, .lightbox-stage video, .pill, .pill-indicator, .lightbox-explode { transition: none; }
+  .lightbox, .lightbox-stage img, .lightbox-stage video, .pill, .pill-indicator, .lightbox-explode,
+  .path li > a, .done-toggle, .next-link { transition: none; }
 }

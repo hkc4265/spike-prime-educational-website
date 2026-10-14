@@ -19,6 +19,14 @@ const projects = {
   ultrasonic: 'Ultrasonic Sensor Code.llsp3',
   light: 'Light Sensor Code.llsp3',
   touch: 'Touch Sensor Code.llsp3',
+  // learn path (scripts/make-challenges.mjs writes these; open + save each in SPIKE first)
+  'challenge-1': 'Challenges/1 Drive.llsp3',
+  'challenge-2': 'Challenges/2 Turn.llsp3',
+  'challenge-3': 'Challenges/3 Opening-1.llsp3',
+  'challenge-4': 'Challenges/4 Seek.llsp3',
+  'challenge-5': 'Challenges/5 Charge.llsp3',
+  'challenge-6': 'Challenges/6 Edge.llsp3',
+  'challenge-7': 'Challenges/7 Touch.llsp3',
 }
 
 mkdirSync(OUT, { recursive: true })
