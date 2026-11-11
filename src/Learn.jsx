@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { BEFORE, CHALLENGES } from './challenges.js'
+import ClickThrough from './ClickThrough.jsx'
 
 // SPIKE's own palette colors, so a step's chip matches the category students click in the app.
 const PALETTE = {
@@ -11,6 +12,33 @@ const PALETTE = {
   operators: ['Operators', '#00B94D'],
   variables: ['Variables', '#FF9835'],
 }
+
+// What each block color is for, in the order the categories sit in the app's block list.
+const LEGEND = [
+  ['Motors', '#0090F5', 'One motor at a time. We drive with Movement blocks instead.'],
+  ['Movement', '#FF4CCD', 'Both wheels together: drive, turn, set speed.'],
+  ['Events', '#F5C402', 'Start things: when program starts, broadcast a message.'],
+  ['Control', '#FFB515', 'Wait, repeat, forever, and if blocks that make choices.'],
+  ['Sensors', '#34CCF1', 'Questions about the world: is something close? is it white?'],
+  ['Operators', '#00B94D', 'Combine answers, like this or that.'],
+  ['Variables', '#FF9835', 'Named boxes that hold a value.'],
+]
+
+function Legend() {
+  return (
+    <aside className="legend" aria-labelledby="legend-title">
+      <h3 id="legend-title">What the colors mean</h3>
+      <p>Every block's color tells you which section of the block list it lives in. Click a colored dot on the left side of the app to jump to that section.</p>
+      <dl>
+        {LEGEND.map(([name, color, what]) => (
+          <div key={name}><dt><span className="block-chip" style={{ background: color }} aria-hidden="true" />{name}</dt><dd>{what}</dd></div>
+        ))}
+      </dl>
+    </aside>
+  )
+}
+
+const DAY_LABEL = { 2: 'Day 2', 3: 'Later days' }
 
 // Ticked challenges are a per-browser convenience, so storage failing just means no ticks.
 const STORE = 'learn-done'
@@ -28,12 +56,13 @@ function useDone() {
 const anchor = (n) => (n === 0 ? 'start' : `challenge-${n}`)
 
 function PathList({ done, current }) {
-  const items = [[0, 'Before you start'], ...CHALLENGES.map((c) => [c.n, c.title])]
+  const items = [[0, 'Before you start'], ...CHALLENGES.map((c) => [c.n, c.title, c.day])]
   return (
     <nav className="path" aria-label="Challenges">
       <ol>
-        {items.map(([n, title]) => (
+        {items.map(([n, title, day], k) => (
           <li key={n}>
+            {day && day !== items[k - 1]?.[2] && <span className="path-day">{DAY_LABEL[day]}</span>}
             <a href={`#${anchor(n)}`} aria-current={current === anchor(n) ? 'step' : undefined}>
               <span className="path-num">{n}</span>{title}
               {done.has(n) && <span className="path-tag">Done</span>}
@@ -56,12 +85,16 @@ function Challenge({ c, next, done, onToggle }) {
         {c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
 
+      {c.legend && <Legend />}
+
       {c.concept && (
         <aside className="concept">
           <h3>{c.concept[0]}</h3>
           <p>{c.concept[1]}</p>
         </aside>
       )}
+
+      {c.walk && <div className="challenge-walk"><ClickThrough id={c.walk} /></div>}
 
       <div className={'build' + (c.code.wide ? ' is-wide' : '')}>
         <figure className="code-card">
@@ -139,7 +172,7 @@ export default function Learn() {
       <header className="bleed cream learn-head">
         <div className="learn-head-inner">
           <h1>Code a sumo bot</h1>
-          <p className="lede">Eight short challenges to work through in pairs, with the SPIKE app open next to this page. Each one adds a single behavior, and by the last one you have built this robot's full match program.</p>
+          <p className="lede">Short challenges to work through in pairs, with the SPIKE app open next to this page. Each sensor gets a small program of its own first, then joins the match program.</p>
         </div>
       </header>
       <section className="bleed cream-2" aria-label="Challenges">

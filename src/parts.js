@@ -24,7 +24,7 @@ const meta = [
     title: 'Hub & Motors',
     line: 'SPIKE Prime hub mounted on the drive motors.',
     uses: 'The hub runs the program and reads every sensor. At the start of a match it sets up the drive motors, makes the opening move, then spins in place to search for the opponent.',
-    specs: [['Drive motors', 'A + B'], ['Speed', '100%'], ['Stop mode', 'Brake'], ['Sensor ports', 'C, E, F']],
+    specs: [['Drive motors', 'A + B'], ['Speed', '100%'], ['Stop mode', 'Brake'], ['Sensor ports', 'C, D, E, F']],
     // Rendered with the stills' camera on a bigger canvas so the parts have room to fly apart;
     // `frame` is where the 800x600 still sits inside the video (x/y in video pixels, and can be
     // negative), so the two line up exactly.
@@ -92,7 +92,7 @@ const meta = [
     title: 'Light Sensors',
     line: 'Two light sensors in black frames at the front corners.',
     uses: 'They look down at the mat. Seeing white means the bot has reached the edge of the ring, so it backs up before it drives out.',
-    specs: [['Port', 'C'], ['Edge color', 'White']],
+    specs: [['Ports', 'C + D'], ['Edge color', 'White']],
     // 4.2 s, ends apart: the right sensor fades, the left one opens upward while the camera
     // drops below the floor to look up into the sensor's eye (the shadow floor switches off
     // as the camera passes it)

@@ -1,0 +1,139 @@
+<svg width="344" height="339"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    version="1.1" 
+    preserveAspectRatio="xMidYMid meet"
+    viewBox="0 0 275 271"><style>
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-wrap: break-word;
+}
+.blocklyPath {
+  stroke-width: 1px;
+}
+.blocklyText {
+  fill: rgb(255, 255, 255);
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+}
+
+[data-category='flipperlight'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.12), 1px -1px 0 rgba(0, 0, 0, 0.12),
+    -1px 1px 0 rgba(0, 0, 0, 0.12), 1px 1px 0 rgba(0, 0, 0, 0.12);
+}
+[data-category='sounds'] .blocklyText,
+[data-category='flippersound'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.26), 1px -1px 0 rgba(0, 0, 0, 0.26),
+    -1px 1px 0 rgba(0, 0, 0, 0.26), 1px 1px 0 rgba(0, 0, 0, 0.26);
+}
+[data-category='flipperevents'] .blocklyText,
+[data-category='events'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.42), 1px -1px 0 rgba(0, 0, 0, 0.42),
+    -1px 1px 0 rgba(0, 0, 0, 0.42), 1px 1px 0 rgba(0, 0, 0, 0.42);
+}
+[data-category='operators'] .blocklyText{
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.26), 1px -1px 0 rgba(0, 0, 0, 0.26),
+    -1px 1px 0 rgba(0, 0, 0, 0.26), 1px 1px 0 rgba(0, 0, 0, 0.26);
+}
+[data-category='flippermotor'] .blocklyText,
+[data-category='flippermoremotor'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.16), 1px -1px 0 rgba(0, 0, 0, 0.16),
+    -1px 1px 0 rgba(0, 0, 0, 0.16), 1px 1px 0 rgba(0, 0, 0, 0.16);
+}
+[data-category='flippermove'] .blocklyText,
+[data-category='flippermoremove'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.21), 1px -1px 0 rgba(0, 0, 0, 0.21),
+    -1px 1px 0 rgba(0, 0, 0, 0.21), 1px 1px 0 rgba(0, 0, 0, 0.21);
+}
+[data-category='flippercontrol'] .blocklyText,
+[data-category='control'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.39), 1px -1px 0 rgba(0, 0, 0, 0.39),
+    -1px 1px 0 rgba(0, 0, 0, 0.39), 1px 1px 0 rgba(0, 0, 0, 0.39);
+}
+[data-category='flippersensors'] .blocklyText,
+[data-category='flippermoresensors'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.37), 1px -1px 0 rgba(0, 0, 0, 0.37),
+    -1px 1px 0 rgba(0, 0, 0, 0.37), 1px 1px 0 rgba(0, 0, 0, 0.37);
+}
+[data-category='flippermusic'] .blocklyText,
+[data-category='weather'] .blocklyText,
+[data-category='linegraphmonitor'] .blocklyText,
+[data-category='bargraphmonitor'] .blocklyText,
+[data-category='displaymonitor'] .blocklyText {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.27), 1px -1px 0 rgba(0, 0, 0, 0.27),
+    -1px 1px 0 rgba(0, 0, 0, 0.27), 1px 1px 0 rgba(0, 0, 0, 0.27);
+}
+.blocklyDropdownText {
+  fill: rgb(255, 255, 255) !important;
+}
+
+.blocklyEditableText > .blocklyText:not(.blocklyDropdownText),
+.blocklyFlyoutButton > .blocklyText {
+  text-shadow: none;
+}
+
+.blocklyNonEditableText > text, .blocklyEditableText > text {
+  fill: rgb(87, 94, 117);
+}
+.scratchCommentForeignObject {
+  background-color: #fff9d9;
+}
+.scratchCommentTextarea {
+  color: #a9983e;
+  background-color: #fff9d9;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.scratchCommentText {
+  font-size: 16px;
+  fill: #fff9d9;
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+}
+.scratchCommentBody {
+  background-color: #fff9d9; }
+.scratchCommentTopBar {
+  fill: #fff2ae;
+  fill-opacity: 0.1}
+.scratchCommentRect {
+  fill: #fff2ae; }
+.scratchWorkspaceCommentBorder {
+  stroke: #fff2ae; }
+.scratchCommentTopBar ~ use, .scratchCommentTopBar ~ image {
+  opacity: 0.4; }
+.scratchCommentTarget {
+  display: none;
+}
+.scratchCommentResizeSE, .scratchCommentResizeSW {
+  fill: transparent;
+}
+.blocklyResizeLine {
+  stroke: #888;
+  stroke-width: 1;
+}
+@import '~#root/lls/styles/index.scss';
+
+g[data-category^='doodle'] > path {
+  fill: white;
+  stroke-width: 2;
+  stroke-dasharray: 6;
+}
+g[data-category^='doodle-'] > .blocklyText {
+  /*
+   * The doodle block label is padded with dots to make it longer.
+   * clip-path makes the dots invisible.
+   */
+  clip-path: inset(0 4px 0 4px);
+  text-shadow: none !important;
+  fill: $color-grey-10;
+}
+
+g[data-category='doodle-any'] > .blocklyText {
+  fill: white;
+}
+</style><g xmlns="http://www.w3.org/2000/svg" class="blocklyWorkspace" transform="translate(-430,-68.86250305175781)"><g class="blocklyBlockCanvas" transform="translate(430,80.00000000000011) scale(0.675)"><g data-id="%kJ5Zv~?~_U]K_etlVd[" class="blocklyDraggable" data-shapes="hat" data-category="flipperevents" transform="translate(0,0)"><path class="blocklyPath blocklyBlockBackground" stroke="#B09400" fill="#F5C402" fill-opacity="1" d="m 0,0 c 25,-22 71,-22 96,0 H 214.85647583007812 a 4,4 0 0,1 4,4 v 40  a 4,4 0 0,1 -4,4 H 48   c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 H 4 a 4,4 0 0,1 -4,-4 z"/><g data-id="Y~EdEEFN^`g#2BX3nfra" class="blocklyDraggable" data-shapes="stack" data-category="flippermove" transform="translate(0,48)"><path class="blocklyPath blocklyBlockBackground" stroke="#B2248A" fill="#FF4CCD" fill-opacity="1" d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 321.31480598449707 a 4,4 0 0,1 4,4 v 48  a 4,4 0 0,1 -4,4 H 48   c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 H 4 a 4,4 0 0,1 -4,-4 z"/><g data-id="4HV4nN,_c%E:fx~jhMs?" data-shapes="argument round" transform="translate(244.620361328125,12)"><path class="blocklyPath blocklyBlockBackground" stroke="#B2248A" fill="#C80090" fill-opacity="1" d="m 0,0 m 16,0 H 56.69444465637207 a 16 16 0 0 1 0 32 H 16 a 16 16 0 0 1 0 -32 z"/><g class="blocklyEditableText" transform="translate(8, 2) " style="cursor: default;"><text class="blocklyText blocklyDropdownText" x="18.347222328186035" y="16" dominant-baseline="middle" dy="0" text-anchor="middle">A+B</text><use xlink:href="#75a5b72a84ecf04d041ebce54bf8d34efe25023b" transform="translate(40.69444465637207,11)"/></g></g><g data-id=",usYUr6HmY{uk-,=8zBg" class="blocklyDraggable" data-shapes="stack" data-category="flippermove" transform="translate(0,56)"><path class="blocklyPath blocklyBlockBackground" stroke="#B2248A" fill="#FF4CCD" fill-opacity="1" d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 305.5555534362793 a 4,4 0 0,1 4,4 v 48  a 4,4 0 0,1 -4,4 H 48   c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 H 4 a 4,4 0 0,1 -4,-4 z"/><g data-id="jaFa0M;`9--9EAZ_Kc2{" data-argument-type="text number" data-shapes="argument round" transform="translate(239.31944274902344,12)"><path class="blocklyPath blocklyBlockBackground" stroke="#B2248A" fill="#FFFFFF" fill-opacity="1" d="m 0,0 m 16,0 H 24 a 16 16 0 0 1 0 32 H 16 a 16 16 0 0 1 0 -32 z"/><g class="blocklyEditableText" transform="translate(8, 0) " style="cursor: text;"><text class="blocklyText" x="12" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">50</text></g></g><g data-id="-sv;Dn^az-|u}d?f%)fp" class="blocklyDraggable" data-shapes="c-block c-1 end" data-category="control" transform="translate(0,56)"><path class="blocklyPath blocklyBlockBackground" stroke="#C98A01" fill="#FFB515" fill-opacity="1" d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 156 a 4,4 0 0,1 4,4 v 40  a 4,4 0 0,1 -4,4 H 64 c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 h -8  a 4,4 0 0,0 -4,4 v 136 a 4,4 0 0,0 4,4 h  8 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 156 H 156 a 4,4 0 0,1 4,4 v 24  a 4,4 0 0,1 -4,4 H 4 a 4,4 0 0,1 -4,-4 z"/><g data-id="WMrh5[JfJ3KesxSHt.(}" class="blocklyDraggable" data-shapes="c-block c-1" data-category="control" transform="translate(16,48)"><path class="blocklyPath blocklyBlockBackground" stroke="#C98A01" fill="#FFB515" fill-opacity="1" d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 387.3796272277832 a 4,4 0 0,1 4,4 v 48  a 4,4 0 0,1 -4,4 H 64 c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 h -8  a 4,4 0 0,0 -4,4 v 48 a 4,4 0 0,0 4,4 h  8 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 387.3796272277832 a 4,4 0 0,1 4,4 v 24  a 4,4 0 0,1 -4,4 H 48   c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 H 4 a 4,4 0 0,1 -4,-4 z"/><g data-id=",:,w;2e-,V.?:3@AXk|3" class="blocklyDraggable" data-shapes="reporter boolean" data-category="flippersensors" transform="translate(48,4)"><path class="blocklyPath blocklyBlockBackground" stroke="#368FA9" fill="#34CCF1" fill-opacity="1" d="m 0,0 m 24,0 H 272.2222194671631 l 24 24 l -24 24 H 24 l -24 -24 l 24 -24 z"/><g data-id="m:eUymU0;FNm;aZjdIK%" data-shapes="argument round" transform="translate(81,8)"><path class="blocklyPath blocklyBlockBackground" stroke="#368FA9" fill="#00A8C9" fill-opacity="1" d="m 0,0 m 16,0 H 35.79166603088379 a 16 16 0 0 1 0 32 H 16 a 16 16 0 0 1 0 -32 z"/><g class="blocklyEditableText" transform="translate(8, 2) " style="cursor: default;"><text class="blocklyText blocklyDropdownText" x="7.8958330154418945" y="16" dominant-baseline="middle" dy="0" text-anchor="middle">F</text><use xlink:href="#75a5b72a84ecf04d041ebce54bf8d34efe25023b" transform="translate(19.79166603088379,11)"/></g></g><g transform="translate(24, 4) "><use xlink:href="#cccd3be06dccc316d50c874fd4b9d26f6c8cf4ae"/></g><g transform="translate(72, 4) "><line stroke="#00A8C9" stroke-linecap="round" x1="0" y1="0" x2="0" y2="40"/></g><path class="blocklyPath" style="visibility: hidden" d="" fill="#368FA9"/><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="5.787036895751953" transform="translate(140.7916660308838, 24) ">is</text><g data-argument-type="dropdown" class="blocklyEditableText" transform="translate(160.3657398223877, 8) " style="cursor: default;"><rect rx="4" ry="4" x="0" y="0" width="98.94444274902344" height="32" stroke="#368FA9" fill="#34CCF1" class="blocklyBlockBackground" fill-opacity="1"/><text class="blocklyText blocklyDropdownText" x="39.47222137451172" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">pressed</text><use xlink:href="#75a5b72a84ecf04d041ebce54bf8d34efe25023b" transform="translate(74.94444274902344,11)"/></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="4.456018447875977" transform="translate(267.31018257141113, 24) ">?</text></g><g data-id="6}X*f,m!0]5Fl79juOn;" class="blocklyDraggable" data-shapes="stack" data-category="flippermove" transform="translate(16,56)"><path class="blocklyPath blocklyBlockBackground" stroke="#B2248A" fill="#FF4CCD" fill-opacity="1" d="m 0,4 A 4,4 0 0,1 4,0 H 12 c 2,0 3,1 4,2 l 4,4 c 1,1 2,2 4,2 h 12 c 2,0 3,-1 4,-2 l 4,-4 c 1,-1 2,-2 4,-2 H 358.2129611968994 a 4,4 0 0,1 4,4 v 48  a 4,4 0 0,1 -4,4 H 48   c -2,0 -3,1 -4,2 l -4,4 c -1,1 -2,2 -4,2 h -12 c -2,0 -3,-1 -4,-2 l -4,-4 c -1,-1 -2,-2 -4,-2 H 4 a 4,4 0 0,1 -4,-4 z"/><g data-id="/DF7y/RN7L5luy|e46ae" data-shapes="argument" transform="translate(112.14351654052734,12)"><g width="52.8" height="32.8" x="0" y="5" viewBox="0 0 52.8 34.8"><rect fill="#FF4CCD" stroke="#B2248A" width="52.8" height="32.8" x="0" y="0" rx="4" ry="4"/><use height="24" width="24" x="4" y="4" fill="#C80090" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#e1c8daf327629a3d9d087a14dc2f8051d4ba2349"/><path fill="#ffffff" transform="translate(34, 14)" d="M6,7.7 C5.6,7.7 5.3,7.5 5,7.3 L1,3.4 C0.5,2.8 0.5,2 1,1.4 C1.6,0.8 10.3,0.8 10.9,1.4 C11.4,2 11.4,2.8 10.9,3.4 L7,7.3 C6.7,7.6 6.4,7.7 6,7.7 Z"/></g></g><g data-id="qh1n7?c:8f]R2@LE5PgH" data-argument-type="text number" data-shapes="argument round" transform="translate(202.82407188415527,12)"><path class="blocklyPath blocklyBlockBackground" stroke="#B2248A" fill="#FFFFFF" fill-opacity="1" d="m 0,0 m 16,0 H 24 a 16 16 0 0 1 0 32 H 16 a 16 16 0 0 1 0 -32 z"/><g class="blocklyEditableText" transform="translate(8, 0) " style="cursor: text;"><text class="blocklyText" x="12" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">1</text></g></g><g transform="translate(8, 12) "><use xlink:href="#e76c765627c70910e066f8829ff0edf947619992"/></g><g transform="translate(56, 8) "><line stroke="#C80090" stroke-linecap="round" x1="0" y1="0" x2="0" y2="40"/></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="19.571758270263672" transform="translate(65, 28) ">move</text><path class="blocklyPath" style="visibility: hidden" d="" fill="#B2248A"/><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="9.340277671813965" transform="translate(176.14351654052734, 28) ">for</text><path class="blocklyPath" style="visibility: hidden" d="" fill="#B2248A"/><g data-argument-type="dropdown" class="blocklyEditableText" transform="translate(250.82407188415527, 12) " style="cursor: default;"><rect rx="4" ry="4" x="0" y="0" width="103.38888931274414" height="32" stroke="#B2248A" fill="#FF4CCD" class="blocklyBlockBackground" fill-opacity="1"/><text class="blocklyText blocklyDropdownText" x="41.69444465637207" y="18" dominant-baseline="middle" dy="0" text-anchor="middle">rotations</text><use xlink:href="#75a5b72a84ecf04d041ebce54bf8d34efe25023b" transform="translate(79.38888931274414,11)"/></g></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="4.004629611968994" transform="translate(8, 28) ">if</text><path class="blocklyPath" style="visibility: hidden" d="" fill="#C98A01"/><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="15.578703880310059" transform="translate(352.2222194671631, 28) ">then</text></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="24.907407760620117" transform="translate(8, 24) ">forever</text><g transform="translate(128, 196) "><use xlink:href="#8f946a944f4960c4250c7d5bc62102433a69563c"/></g></g><g transform="translate(8, 12) "><use xlink:href="#e76c765627c70910e066f8829ff0edf947619992"/></g><g transform="translate(56, 8) "><line stroke="#C80090" stroke-linecap="round" x1="0" y1="0" x2="0" y2="40"/></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="83.15972137451172" transform="translate(65, 28) ">set movement speed to</text><path class="blocklyPath" style="visibility: hidden" d="" fill="#B2248A"/><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="7.11805534362793" transform="translate(287.31944274902344, 28) ">%</text></g><g transform="translate(8, 12) "><use xlink:href="#e76c765627c70910e066f8829ff0edf947619992"/></g><g transform="translate(56, 8) "><line stroke="#C80090" stroke-linecap="round" x1="0" y1="0" x2="0" y2="40"/></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="85.8101806640625" transform="translate(65, 28) ">set movement motors to</text><path class="blocklyPath" style="visibility: hidden" d="" fill="#B2248A"/></g><g transform="translate(8, 4) "><use xlink:href="#1e5e5d48c6c1300125a37d082c6cfbeb5b7bb72d"/></g><g transform="translate(56, 4) "><line stroke="#C8A300" stroke-linecap="round" x1="0" y1="0" x2="0" y2="36"/></g><text class="blocklyText" y="2" text-anchor="middle" dominant-baseline="middle" dy="0" x="72.92823791503906" transform="translate(65, 24) ">when program starts</text></g></g><g class="blocklyBubbleCanvas" transform="translate(430,80.00000000000011) scale(0.675)"/><defs><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" id="e1c8daf327629a3d9d087a14dc2f8051d4ba2349"><g id="Icon/48/field_BW" stroke-width="1" fill-rule="evenodd"><path id="Bg" fill="#FFF" transform="rotate(-180 24.643 23.572)" d="M24.643 3.572l14.4 14.904-3.481 3.603-8.12-8.405.001 29.898h-5.6l-.001-29.895-8.118 8.402-3.48-3.603z"/><path d="M24.643.495l18.679 19.333-7.76 8.031-5.044-5.22L30.52 48H18.766l-.003-25.359-5.039 5.218-7.76-8.031L24.645.495zm0 4.428l-14.4 14.905 3.481 3.603 8.118-8.402.001 29.894h5.6l-.001-29.898 8.12 8.406 3.481-3.603-14.4-14.905z" id="Combined-Shape" transform="rotate(-180 24.643 24.247)"/></g></svg><image height="12px" width="12px" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAABUUlEQVR4AXyQsUrDUBSG05sSWxPtYBBskRYKre4dinRwdQ/YxYcoQpdCFzehFJ+hm2To5gNYSodClhAkEAhIM6VEqWi5acDzB6NVJCEfueee/z/n5DCBnrpa3zsplQ6q1ephuVw+SkAMkIOGpAIrFou7a3mtPEwmV7PZrGua5jABMRiNx+f9u/4pTGw/k8nbtq1XKpWhqqrXiqJcJiAGjUZD1zRtmNl5k9hHNiuJoniMdmlIknQW5nIiy282PIqi5zQxcpzzKek4Y4XCStf1DgWpJmjIxJllWfym23WCILhHpf/wfX8Ajed57/FanxaLF/qxAVWY/jXgDjlokIsNdIjCMHxF2+3RcK7Vaposy0toCCExCGjX6/Xs7dEMw+hgKRgbYvBtQOC67qrZbN7StzOfz2n12pRGQXWkY34Z6CZyHGd50WqN2u3249codP3zfgIAAP//+E0GvwAAAAZJREFUAwALfKqQmG+6fAAAAABJRU5ErkJggg==" id="75a5b72a84ecf04d041ebce54bf8d34efe25023b"/><image height="40px" width="40px" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgaWQ9ImRzbUljb24iPjxnIGlkPSJJY29uLzQ4L2ZvcmNlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZD0iTTM4IDUuNWMyLjQ4MSAwIDQuNSAyLjAxOSA0LjUgNC41djI4YzAgMi40ODEtMi4wMTkgNC41LTQuNSA0LjVIMTBBNC41MDUgNC41MDUgMCAwMTUuNSAzOFYxMGMwLTIuNDgxIDIuMDE5LTQuNSA0LjUtNC41aDI4IiBpZD0iQmciIGZpbGw9IiNGRkYiLz48cGF0aCBkPSJNMzggNGE2IDYgMCAwMTYgNnYyOGE2IDYgMCAwMS02IDZIMTBhNiA2IDAgMDEtNi02VjEwYTYgNiAwIDAxNi02aDI4em0wIDEuNUgxMEE0LjUwNSA0LjUwNSAwIDAwNS41IDEwdjI4YzAgMi40ODEgMi4wMTkgNC41IDQuNSA0LjVoMjhjMi40ODEgMCA0LjUtMi4wMTkgNC41LTQuNVYxMGMwLTIuNDgxLTIuMDE5LTQuNS00LjUtNC41ek0xNS42MjggMjlIMTJhNCA0IDAgMDEtNC00di0yYTQgNCAwIDAxNC00aDMuNjI4YTkuNzA1IDkuNzA1IDAgMDAtMS4zNzggNWMwIDEuODI4LjUwMyAzLjUzOCAxLjM3OCA1em0xNi43NDQtMTBIMzZhNCA0IDAgMDE0IDR2MmE0IDQgMCAwMS00IDRoLTMuNjI4YTkuNzA1IDkuNzA1IDAgMDAxLjM3OC01IDkuNzA1IDkuNzA1IDAgMDAtMS4zNzgtNXptLS4xMjIgNUE4LjI1IDguMjUgMCAwMTI0IDMyLjI1IDguMjUgOC4yNSAwIDAxMTUuNzUgMjQgOC4yNSA4LjI1IDAgMDEyNCAxNS43NSA4LjI1IDguMjUgMCAwMTMyLjI1IDI0em0tOS4yNS45N1YyN2ExIDEgMCAwMDIgMHYtMi4wM2gyLjAxNmExIDEgMCAwMDAtMkgyNVYyMWExIDEgMCAwMC0yIDB2MS45N2gtMi4wMTVhMSAxIDAgMDAwIDJIMjN6IiBpZD0iQ29tYmluZWQtU2hhcGUiIGZpbGw9IiMwMEE4QzkiLz48L2c+PC9zdmc+" id="cccd3be06dccc316d50c874fd4b9d26f6c8cf4ae"/><image height="40px" width="40px" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgaWQ9ImRzbUljb24iPjxnIGlkPSJJY29uLzQ4L21vdmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNOS45MzEgMzguMDY5QTIwLjQwNSAyMC40MDUgMCAwMDIwLjUgNDFDMzEuODIyIDQxIDQxIDMxLjgyMiA0MSAyMC41YzAtMy44NjYtMS4wNy03LjQ4My0yLjkzMS0xMC41NjlDNDQuMDIgMTMuNTE5IDQ4IDIwLjA0NSA0OCAyNy41IDQ4IDM4LjgyMiAzOC44MjIgNDggMjcuNSA0OGMtNy40NTUgMC0xMy45ODEtMy45OC0xNy41NjktOS45MzF6IiBpZD0iQmctMiIgZmlsbD0iI0ZGRiIvPjxwYXRoIGQ9Ik0yNy41IDMzLjMyNGE1LjM1OCA1LjM1OCAwIDExMCAxMC43MTYgNS4zNTggNS4zNTggMCAwMTAtMTAuNzE2ek00NC4wNCAyNy41YTUuMzU4IDUuMzU4IDAgMTEtMTAuNzE2IDAgNS4zNTggNS4zNTggMCAwMTEwLjcxNiAwek0yNy41IDQ4QzM4LjgyMiA0OCA0OCAzOC44MjIgNDggMjcuNVMzOC44MjIgNyAyNy41IDcgNyAxNi4xNzggNyAyNy41IDE2LjE3OCA0OCAyNy41IDQ4em0wLTEuNWMtMTAuNDkzIDAtMTktOC41MDctMTktMTlzOC41MDctMTkgMTktMTkgMTkgOC41MDcgMTkgMTktOC41MDcgMTktMTkgMTl6IiBpZD0iQ29tYmluZWQtU2hhcGUtMiIgZmlsbD0iI0M4MDA5MCIvPjxjaXJjbGUgaWQ9IkJnLTEiIGZpbGw9IiNGRkYiIGN4PSIyMC41IiBjeT0iMjAuNSIgcj0iMjAuNSIvPjxwYXRoIGQ9Ik0xNC42NzYgMjAuNWE1LjM1OCA1LjM1OCAwIDExLTEwLjcxNiAwIDUuMzU4IDUuMzU4IDAgMDExMC43MTYgMHptMjIuMzY0IDBhNS4zNTggNS4zNTggMCAxMS0xMC43MTYgMCA1LjM1OCA1LjM1OCAwIDAxMTAuNzE2IDB6bS0xNy41NTUuOTczaC0xLjgxYTEgMSAwIDAxMC0yaDEuODF2LTEuNzY4YTEgMSAwIDAxMiAwdjEuNzY4aDEuODFhMSAxIDAgMDEwIDJoLTEuODF2MS44MjJhMSAxIDAgMDEtMiAwdi0xLjgyMnptMS4wMTUgNC44NWE1LjM1OCA1LjM1OCAwIDExMCAxMC43MTcgNS4zNTggNS4zNTggMCAwMTAtMTAuNzE2em0wLTIyLjM2M2E1LjM1OCA1LjM1OCAwIDExMCAxMC43MTYgNS4zNTggNS4zNTggMCAwMTAtMTAuNzE2em0wIDM3LjA0QzMxLjgyMiA0MSA0MSAzMS44MjIgNDEgMjAuNVMzMS44MjIgMCAyMC41IDAgMCA5LjE3OCAwIDIwLjUgOS4xNzggNDEgMjAuNSA0MXptMC0xLjVjLTEwLjQ5MyAwLTE5LTguNTA3LTE5LTE5czguNTA3LTE5IDE5LTE5IDE5IDguNTA3IDE5IDE5LTguNTA3IDE5LTE5IDE5eiIgaWQ9IkNvbWJpbmVkLVNoYXBlLTEiIGZpbGw9IiNDODAwOTAiLz48L2c+PC9zdmc+" id="e76c765627c70910e066f8829ff0edf947619992"/><image height="24px" width="24px" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACHklEQVR4AeyUP0zbUBDGzxFiilqJAbwYpVKmlg6WWqlNF2dj7pCMgNSudEmGTpgJiXiBEYQSNlhghSmZiBCDGYAJiSjJ4CCBBGKKEOa+p+f8sWPAQWxYvtzz+d7387t3LzF64+sd8GyBX10ie1mdtQsTZbugGoNorwJAeOxrpqimcizulgHzQ4YGCPGprDE5vUIMIHhS3KIfMhSgV9z74rGp7EBIZMAg8acgkQB2YXyBv1SUxRP1e37fXcmSmogEIFKM0Q8atW8awijkAmT0o0Y08jATC8kJCSuLTtWqna1/JxhAvYmIHVsqwdq39ZKev1yMBNDzTkXPtT7p+ZbCwhW2vhtAvBOWu5zDy0gATOgxQ5RBBiBOCtXIdw0FkJvdJ8WlI3LdUl+QHwIAHHnbGi9CRIy5EzivcyMe136Z4mDJKL7++mSb6D62KUMdFwCQ8jCTzOzOTk6vmnHtZ5lG3Asb/zXWxMXp2jdXTeXNZHanI4BBfe8fO9fU/zsvKJGrJO4aB4RWg9Dnv0fE3khmdhIYq6kci3VviHN+BR3TjXZHwRXcK3Ncz5pzYIksbGRcSxFMBOQPyoK2vD7d4nZspWU44AIALBOt6FQLpbONH83z7d+E+noGMIRh7ZtmWpftGFCWgQBAxgkTv/w51O4a1XR9b96s78+XYAC3r5riLOh8Lrz8MB8K8CZABPUFsGMDNtPL9/tnAf4JUZ/fHPAIAAD//8yPHWQAAAAGSURBVAMABY/3MWH2sKEAAAAASUVORK5CYII=" id="8f946a944f4960c4250c7d5bc62102433a69563c"/><image height="40px" width="40px" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgaWQ9ImRzbUljb24iPjxnIGlkPSJJY29uLzQ4L3BsYXktYmxvY2stb3V0bGluZWQiIHN0cm9rZS13aWR0aD0iMSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMzUuMzc2IDI0TDEzLjI1IDM4LjM4MlY5LjYxOEwzNS4zNzYgMjR6IiBpZD0iQ29tYmluZWQtU2hhcGUiIHN0cm9rZT0iI0NFQUMwMSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9IiNGRkZGRkYiLz48L2c+PC9zdmc+" id="1e5e5d48c6c1300125a37d082c6cfbeb5b7bb72d"/></defs></g></svg>

@@ -3,7 +3,7 @@ import { CHECKLIST, LIMITS, PHASES, START, TOURNAMENT, WIN } from './rules.js'
 
 // Top-down ring with the two robots back to back; `move` draws one legal first move for the
 // teal robot. Drawn to scale only loosely: the arc is wider than the robot, as the rule asks.
-function Ring({ move, label }) {
+export function Ring({ move, label }) {
   return (
     <figure className="ring">
       <svg viewBox="0 0 240 240" role="img" aria-label={label}>

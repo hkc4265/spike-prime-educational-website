@@ -13,7 +13,8 @@ import { unzipSync, zipSync, strToU8 } from 'fflate'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const TEMPLATE = 'Spike Code Segments/Touch Sensor Code.llsp3'
-const OUT = 'Spike Code Segments/Challenges'
+// v2: the November 2026 learn path. The first version's files stay in Challenges/.
+const OUT = 'Spike Code Segments/Challenges v2'
 
 // Block ids use Scratch's wide alphabet; the project id in the manifest must stick to the
 // letters, digits, - and _ the app itself uses (one with a / in it would not open).
@@ -57,7 +58,7 @@ const B = {
     fields: { COMPARATOR: [comparator, null], UNIT: [unit, null] },
     inputs: {
       PORT: shadow('flippersensors_distance-sensor-selector', 'field_flippersensors_distance-sensor-selector', port),
-      VALUE: num(value),
+      VALUE: typeof value === 'object' ? value : num(value), // a number, or B.variable(...)
     },
   }),
   isColor: (port, color) => ({
@@ -90,6 +91,22 @@ const B = {
       VALUE: num(value),
     },
   }),
+  stopMove: () => ({ opcode: 'flippermove_stopMove' }),
+  ifElse: (condition, body, elseBody) => ({ opcode: 'control_if_else', inputs: { CONDITION: condition, SUBSTACK: body, SUBSTACK2: elseBody } }),
+  waitUntil: (condition) => ({ opcode: 'control_wait_until', inputs: { CONDITION: condition } }),
+  // Broadcasts and variables are named; ids are made once per name per project (see `names`).
+  broadcast: (msg) => ({ opcode: 'event_broadcast', inputs: { BROADCAST_INPUT: { raw: () => [1, [11, msg, names.broadcast(msg)]] } } }),
+  whenIReceive: (msg) => ({ opcode: 'event_whenbroadcastreceived', fields: { BROADCAST_OPTION: () => [msg, names.broadcast(msg)] } }),
+  setVariable: (v, value) => ({ opcode: 'data_setvariableto', fields: { VARIABLE: () => [v, names.variable(v, value)] }, inputs: { VALUE: { raw: () => [1, [10, String(value)]] } } }),
+  // a variable dropped into a number slot (the 20 is what shows if it is pulled out again)
+  variable: (v) => ({ raw: () => [3, [12, v, names.variable(v)], [4, '20']] }),
+}
+
+// Per-project registry of broadcast and variable ids, reset by `project`.
+const names = {
+  broadcasts: {}, variables: {},
+  broadcast(msg) { return (this.broadcasts[msg] ??= newId()) },
+  variable(v, value = 0) { return (this.variables[v] ??= { id: newId(), value }).id },
 }
 
 // Flattens one script (a list of stacked blocks) into the blocks map, returning the top id.
@@ -103,14 +120,15 @@ function build(map, stack, parent = null, pos = null) {
       next: null,
       parent: prevId ?? parent,
       inputs: {},
-      fields: node.fields ?? {},
+      fields: Object.fromEntries(Object.entries(node.fields ?? {}).map(([k, v]) => [k, typeof v === 'function' ? v() : v])),
       shadow: false,
       topLevel: false,
     }
     if (!prevId && pos) Object.assign(block, { parent: null, topLevel: true, x: pos.x, y: pos.y })
     map[id] = block
     for (const [name, value] of Object.entries(node.inputs ?? {})) {
-      if (value.literal) block.inputs[name] = [1, value.literal]
+      if (value.raw) block.inputs[name] = value.raw()
+      else if (value.literal) block.inputs[name] = [1, value.literal]
       else if (value.isShadow) {
         const sid = newId()
         map[sid] = { opcode: value.opcode, next: null, parent: id, inputs: {}, fields: value.fields, shadow: true, topLevel: false }
@@ -131,11 +149,14 @@ function project(template, { name, scripts, extensions }) {
   const p = JSON.parse(Buffer.from(sb3['project.json']).toString())
 
   const blocks = {}
-  scripts.forEach((stack, i) => build(blocks, stack, null, { x: 0, y: i * 300 }))
+  names.broadcasts = {}
+  names.variables = {}
+  // side by side, so a second "when I receive" stack sits to the right of the setup stack
+  scripts.forEach((stack, i) => build(blocks, stack, null, { x: i * 520, y: 0 }))
   const [stage, sprite] = p.targets
-  stage.broadcasts = {}
+  stage.broadcasts = Object.fromEntries(Object.entries(names.broadcasts).map(([msg, id]) => [id, msg]))
   stage.variables = {}
-  sprite.variables = {}
+  sprite.variables = Object.fromEntries(Object.entries(names.variables).map(([v, { id, value }]) => [id, [v, value]]))
   sprite.blocks = blocks
   p.monitors = []
   p.extensions = extensions
@@ -156,40 +177,68 @@ function project(template, { name, scripts, extensions }) {
 }
 
 // --- Challenges ------------------------------------------------------------------------------
-// Each one adds a behavior to the one before, ending at the Full Sumo Code's match logic in a
-// single loop (challenge 8 on the site is the real broadcast version). Ports and numbers match
-// the robot: drive A + B, color C, distance E, force F.
-const setup = () => [B.setMovementPair('AB'), B.movementSpeed(100), B.setStopBrake()]
+// The learn path, version 2 (class feedback, November 2026). Every program keeps only the blocks
+// its lesson needs: a sensor gets a short program of its own first, then joins the seek loop.
+// Ports: drive A (left, seen from behind) + B, light C (or D), distance E, force F.
+// A challenge is one stack, or several ({ scripts: [...] }) for broadcast programs.
+const motors = (speed) => [B.setMovementPair('AB'), B.movementSpeed(speed)]
 // Wait out the 3 s start rule, then pivot off the line at an angle (the robot's opening).
 const opening = () => [B.wait(3), B.steer(50, 1.6, 'rotations')]
 const seeOpponent = () => B.isDistance('E', '<', 20, 'inches')
 const lostOpponent = () => B.isDistance('E', '>', 20, 'inches')
 const atEdge = () => B.isColor('C', WHITE)
 const backUp = () => B.move('back', 1, 'rotations')
-
 const spin = () => B.startDualSpeed(23, -23)
+const SEEK = 'seeking'
+
+// The match program from challenge 8 on: setup sends "seeking", and every behavior that ends
+// (a charge, a back-up) sends it again so the search starts over from the top.
 const charge = (stopAtEdge) => B.if(seeOpponent(), [
   B.repeatUntil(stopAtEdge ? B.or(lostOpponent(), atEdge()) : lostOpponent(), [B.startMove('forward')]),
+  B.broadcast(SEEK),
 ])
-const edge = () => B.if(atEdge(), [backUp()])
-const hit = () => B.if(B.isPressed('F'), [backUp()])
+const edge = () => B.if(atEdge(), [backUp(), B.broadcast(SEEK)])
+const hit = () => B.if(B.isPressed('F'), [backUp(), B.broadcast(SEEK)])
+const matchProgram = ({ withOpening = true, ring = false, hits = false } = {}) => ({
+  scripts: [
+    [B.whenProgramStarts(), ...motors(100), B.setStopBrake(), ...(withOpening ? opening() : []), B.broadcast(SEEK)],
+    [B.whenIReceive(SEEK), B.forever([spin(), charge(ring), ...(ring ? [edge()] : []), ...(hits ? [hit()] : [])])],
+  ],
+})
 
 const challenges = {
-  '1 Drive': [
+  '01 Drive': [
     B.whenProgramStarts(),
-    B.setMovementPair('AB'),
-    B.movementSpeed(50),
-    B.setDistance(17.5, 'cm'), // one turn of the wheel = its circumference; tune for your wheels
+    ...motors(50),
+    B.setDistance(17.5, 'cm'), // optional for sumo: lets the hub count inches
     B.move('forward', 10, 'inches'),
     B.move('back', 10, 'inches'),
   ],
-  // Steering 50 stops one wheel, so the bot pivots; 1.2 rotations is about 90 degrees (tune it).
-  '2 Turn': [B.whenProgramStarts(), B.setMovementPair('AB'), B.movementSpeed(50), B.steer(50, 1.2, 'rotations')],
-  '3 Opening': [B.whenProgramStarts(), ...setup(), ...opening()],
-  '4 Seek': [B.whenProgramStarts(), ...setup(), ...opening(), B.forever([spin()])],
-  '5 Charge': [B.whenProgramStarts(), ...setup(), ...opening(), B.forever([spin(), charge(false)])],
-  '6 Edge': [B.whenProgramStarts(), ...setup(), ...opening(), B.forever([spin(), charge(true), edge()])],
-  '7 Touch': [B.whenProgramStarts(), ...setup(), ...opening(), B.forever([spin(), charge(true), edge(), hit()])],
+  // Steering 50 stops one wheel, so the bot pivots; 1.2 rotations is a first guess at 90 degrees.
+  '02 Turn': [B.whenProgramStarts(), ...motors(50), B.steer(50, 1.2, 'rotations')],
+  '03 Opening': [B.whenProgramStarts(), ...motors(100), ...opening()],
+  '04 Spin': [B.whenProgramStarts(), ...motors(100), ...opening(), B.forever([spin()])],
+  // The distance sensor on its own: follow a hand, stop when it goes away.
+  '05 Eyes': [B.whenProgramStarts(), ...motors(50), B.forever([B.ifElse(seeOpponent(), [B.startMove('forward')], [B.stopMove()])])],
+  '06 Charge': [
+    B.whenProgramStarts(), ...motors(100), B.setStopBrake(),
+    B.forever([spin(), B.if(seeOpponent(), [B.repeatUntil(lostOpponent(), [B.startMove('forward')])])]),
+  ],
+  // A broadcast on its own: setup sends a message, and the message starts the spin.
+  '07 Message': { scripts: [[B.whenProgramStarts(), ...motors(100), B.broadcast(SEEK)], [B.whenIReceive(SEEK), B.forever([spin()])]] },
+  '08 Seek': matchProgram({ withOpening: false }),
+  '09 Match': matchProgram(),
+  // The light sensor on its own: push the robot onto white by hand and it backs off.
+  '10 Light': [B.whenProgramStarts(), ...motors(50), B.forever([B.if(atEdge(), [backUp()])])],
+  '11 Ring': matchProgram({ ring: true }),
+  // The force sensor on its own.
+  '12 Hit': [B.whenProgramStarts(), ...motors(50), B.forever([B.if(B.isPressed('F'), [backUp()])])],
+  '13 Ring and hit': matchProgram({ ring: true, hits: true }),
+  // A variable with just the distance sensor: the charge distance lives in one place.
+  '14 Variable': [
+    B.whenProgramStarts(), B.setVariable('Charge distance', 20), ...motors(50),
+    B.forever([B.ifElse(B.isDistance('E', '<', B.variable('Charge distance'), 'inches'), [B.startMove('forward')], [B.stopMove()])]),
+  ],
 }
 
 // Hardware extensions the blocks use (control_, operator_ and the like are built in).
@@ -210,9 +259,10 @@ function extensionsOf(stack) {
 // icon.svg is the real picture); pass --force to rebuild from scratch.
 const force = process.argv.includes('--force')
 mkdirSync(OUT, { recursive: true })
-for (const [name, stack] of Object.entries(challenges)) {
+for (const [name, def] of Object.entries(challenges)) {
   const file = `${OUT}/${name}.llsp3`
   if (existsSync(file) && !force) { console.log(`${file} exists, skipped`); continue }
-  writeFileSync(file, project(TEMPLATE, { name, scripts: [stack], extensions: extensionsOf(stack) }))
+  const scripts = def.scripts ?? [def]
+  writeFileSync(file, project(TEMPLATE, { name, scripts, extensions: extensionsOf(scripts) }))
   console.log(file)
 }

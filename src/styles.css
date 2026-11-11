@@ -449,3 +449,198 @@ p, li { text-wrap: pretty; }
   .lightbox, .lightbox-stage img, .lightbox-stage video, .pill, .pill-indicator, .lightbox-explode,
   .path li > a, .done-toggle, .next-link { transition: none; }
 }
+
+/* Day 2 page (day2.html): projected at the front of the room and open on students' laptops,
+   so the type runs a step larger than the learn page and every block reads from the back row */
+.day-head .lede { max-width: 60ch; }
+.agenda { list-style: none; margin: 40px 0 0; padding: 0; display: flex; gap: 4px; }
+.agenda li { flex: 1 1 0; min-width: 76px; }
+.agenda a, .agenda-cell {
+  display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 10px 10px 12px;
+  background: var(--cream-2); border-top: 3px solid var(--ink-4); border-radius: 0 0 var(--radius) var(--radius);
+  color: var(--ink); transition: background 0.18s ease;
+}
+.agenda a:hover { background: var(--paper); color: var(--ink); }
+.agenda .is-code a { border-top-color: var(--teal); }
+.agenda .is-maybe a { border-top-style: dashed; }
+.agenda .is-break .agenda-cell { background: transparent; color: var(--ink-3); }
+.agenda-time { font: 600 12px/1.3 var(--mono); color: var(--teal-text); }
+.agenda-label { font-size: 14px; font-weight: 700; line-height: 1.25; }
+.agenda-min { font: 500 11px/1.3 var(--mono); color: var(--ink-3); }
+
+.day { max-width: var(--content-width); margin: 0 auto; padding: 8px 40px 104px; }
+.day-block { padding: 64px 0; border-top: 1px solid var(--rule); scroll-margin-top: 49px; }
+.day-block:first-child { border-top: 0; }
+.day-block h2 {
+  font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; font-stretch: 108%;
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 14px;
+}
+.day-block h3 { font-size: 19px; font-weight: 700; margin: 0 0 12px; }
+.day-lede { margin: 0 0 32px; max-width: 62ch; color: var(--ink-2); font-size: 19px; }
+.day-note { margin: 24px 0 0; max-width: 75ch; color: var(--ink-2); }
+.day-note strong { color: var(--ink); }
+.day-note a { color: var(--teal-text); font-weight: 600; }
+
+/* ports: one card per device, the ghosted render says where it is, the letter says where it goes */
+.port-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.port-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; background: var(--paper); border-radius: var(--radius); overflow: hidden; }
+.port-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 12px; }
+.port-card-body { padding: 22px 24px 22px 4px; }
+.port-card h3 { margin-bottom: 10px; }
+.port-card p { margin: 12px 0 0; color: var(--ink-2); font-size: 15px; }
+.port-list { margin: 0; display: grid; gap: 8px; }
+.port-list div { display: flex; align-items: center; gap: 14px; }
+.port-list dt {
+  flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px;
+  background: var(--teal-darkest); color: #fff; font: 700 24px/1 var(--mono);
+}
+.port-list dd { margin: 0; font-size: 17px; font-weight: 600; }
+.day-checks { margin: 28px 0 0; padding-left: 22px; color: var(--ink-2); font-size: 17px; max-width: 75ch; }
+.day-checks li + li { margin-top: 8px; }
+
+.connect-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 28px; }
+.day-steps { margin: 0; padding-left: 24px; color: var(--ink-2); font-size: 17px; }
+.day-steps li { padding-left: 4px; }
+.day-steps li + li { margin-top: 10px; }
+.day-steps li::marker { font: 600 15px var(--mono); color: var(--teal-text); }
+.day-steps.is-big { font-size: 18px; }
+.day-alt { margin-top: 24px; }
+.day-alt .day-steps { padding: 0 24px 18px 48px; font-size: 16px; }
+
+/* clearing the hub reads left to right, like the clicks it describes */
+.clear-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.clear-steps li { background: var(--paper); border-radius: var(--radius); padding: 20px 22px 22px; font-size: 17px; color: var(--ink-2); }
+.clear-num { display: block; margin-bottom: 8px; font: 700 28px/1 var(--mono); color: var(--teal-text); }
+
+/* today's challenges: one row each, the whole row opens it on the learn page */
+.today { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.today a {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 20px;
+  padding: 18px 24px; background: var(--paper); border-radius: var(--radius); color: var(--ink);
+  transition: box-shadow 0.18s ease;
+}
+.today a:hover { color: var(--ink); box-shadow: inset 4px 0 0 var(--teal); }
+.today a:active { transform: scale(0.995); }
+.today .is-maybe a { background: transparent; border: 1px dashed var(--ink-4); }
+.today-num { font: 700 36px/1 var(--mono); color: var(--teal-text); }
+.today-text { display: flex; flex-direction: column; gap: 4px; }
+.today-title { font-size: 21px; font-weight: 800; font-stretch: 105%; line-height: 1.2; }
+.today-tag { margin-left: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--ink-4); font-size: 12px; font-weight: 600; color: var(--ink-2); vertical-align: 3px; }
+.today-why { color: var(--ink-2); font-size: 16px; }
+.today-min { font: 500 14px/1 var(--mono); color: var(--ink-3); white-space: nowrap; }
+
+
+/* teacher fold-out: closed by default so it stays off the projector */
+.teacher { margin-top: 8px; border: 1px solid var(--rule); border-radius: var(--radius); }
+.teacher summary { padding: 18px 24px; font-weight: 700; cursor: pointer; }
+.teacher summary:focus-visible { outline: 2px solid var(--teal-text); outline-offset: -2px; border-radius: var(--radius); }
+.teacher-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: 8px 24px 28px; }
+.teacher h3 { font-size: 16px; font-weight: 700; margin: 0 0 10px; }
+.teacher ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+.teacher li + li { margin-top: 8px; }
+.run-sheet { width: 100%; border-collapse: collapse; font-size: 14px; }
+.run-sheet th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-3); padding: 0 8px 6px 0; }
+.run-sheet td { padding: 5px 8px 5px 0; color: var(--ink-2); vertical-align: top; }
+.run-sheet td:first-child, .run-sheet td:last-child { font-family: var(--mono); color: var(--teal-text); white-space: nowrap; }
+.run-sheet tbody tr:last-child td { padding-top: 10px; border-top: 1px solid var(--rule); }
+.pacing { margin: 0; }
+.pacing dt { font-weight: 600; font-size: 15px; }
+.pacing dd { margin: 2px 0 14px; color: var(--ink-2); font-size: 15px; }
+
+@media (max-width: 1100px) {
+  .port-grid { grid-template-columns: minmax(0, 1fr); }
+  .teacher-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 900px) {
+  .agenda { flex-direction: column; gap: 4px; }
+  .agenda a, .agenda-cell {
+    flex-direction: row; align-items: baseline; gap: 12px; padding: 8px 14px;
+    border-top: 0; border-left: 3px solid var(--ink-4); border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .agenda .is-code a { border-left-color: var(--teal); }
+  .agenda .is-maybe a { border-left-style: dashed; }
+  .agenda-time { flex: 0 0 3em; }
+  .agenda-min { margin-left: auto; }
+  .connect-cols, .day-match { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .clear-steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .day { padding: 0 22px 72px; }
+  .day-block { padding: 48px 0; }
+  .day-lede { font-size: 17px; }
+  .port-card { grid-template-columns: minmax(0, 1fr); }
+  .port-card-body { padding: 0 20px 20px; }
+  .today a { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 16px 18px; }
+  .today-num { font-size: 26px; }
+  .today-min { grid-column: 2; }
+  .today-title { font-size: 18px; }
+  .teacher-body { padding: 4px 18px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agenda a, .today a { transition: none; }
+}
+
+/* click-through (src/ClickThrough.jsx): a screenshot per click, the button to press ringed */
+.ct { margin: 0; background: var(--paper); border-radius: var(--radius); overflow: hidden; outline: none; }
+.ct:focus-visible { box-shadow: 0 0 0 2px var(--teal-text); }
+.ct-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 18px 10px; }
+.ct-title { font-weight: 700; font-size: 17px; }
+.ct-count { font: 500 13px/1 var(--mono); color: var(--teal-text); white-space: nowrap; }
+.ct-stage { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #fff; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.ct-stage img { width: 100%; height: 100%; object-fit: cover; }
+.ct-ring {
+  position: absolute; border-radius: 10px; pointer-events: none;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--teal-deep), 0 0 0 9999px rgba(28, 33, 36, 0.18);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct-ring { animation: ct-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes ct-pop { from { opacity: 0; transform: scale(1.25); } to { opacity: 1; transform: none; } }
+}
+.ct-text-card { position: absolute; inset: 0; display: grid; place-items: center; padding: 8% 10%; background: var(--cream-2); }
+.ct-text-card p { margin: 0; font-size: clamp(18px, 2vw, 24px); font-weight: 600; line-height: 1.4; text-align: center; max-width: 34ch; }
+.ct-foot { padding: 14px 18px 16px; }
+.ct-text { margin: 0 0 14px; font-size: 17px; color: var(--ink); min-height: 3.2em; }
+.ct-nav { display: flex; align-items: center; gap: 12px; }
+.ct-nav > button {
+  padding: 8px 18px; border-radius: 999px; border: 1px solid var(--rule); background: transparent;
+  font: 600 14px/1 var(--sans); color: var(--ink); cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease;
+}
+.ct-nav > button:hover:not(:disabled) { border-color: var(--teal); }
+.ct-nav > button:disabled { opacity: 0.35; cursor: default; }
+.ct-nav > button.is-next { background: var(--teal-darkest); border-color: var(--teal-darkest); color: #fff; }
+.ct-nav > button.is-next:hover:not(:disabled) { background: var(--ink); }
+.ct-nav > button:active:not(:disabled) { transform: scale(0.98); }
+.ct-nav > button:focus-visible, .ct-dots button:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
+.ct-dots { list-style: none; margin: 0 auto; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.ct-dots button { display: block; width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--ink-4); cursor: pointer; }
+.ct-dots button[aria-current] { background: var(--teal-deep); transform: scale(1.3); }
+.ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.day-alt-body { padding: 0 16px 16px; max-width: 760px; }
+.day-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.day-rings { margin-top: 32px; max-width: 560px; }
+.challenge-walk { margin: 0 0 32px; max-width: 760px; }
+
+/* block color legend, the first challenge */
+.legend { margin: 0 0 32px; padding: 20px 24px 22px; background: var(--paper); border-radius: var(--radius); }
+.legend h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+.legend > p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+.legend dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 28px; }
+.legend dt { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.legend dt .block-chip { width: 14px; height: 14px; border-radius: 4px; }
+.legend dd { margin: 2px 0 0 22px; color: var(--ink-2); font-size: 14px; }
+
+/* learn path list: a day heading above the first challenge of each day */
+.path-day { display: block; margin: 18px 12px 4px; font: 600 12px/1.3 var(--mono); color: var(--ink-3); }
+
+@media (max-width: 1100px) {
+  .ct-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .day-match { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-nav > button { transition: none; }
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .clear-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -19,15 +19,11 @@ const projects = {
   ultrasonic: 'Ultrasonic Sensor Code.llsp3',
   light: 'Light Sensor Code.llsp3',
   touch: 'Touch Sensor Code.llsp3',
-  // learn path (scripts/make-challenges.mjs writes these; open + save each in SPIKE first)
-  'challenge-1': 'Challenges/1 Drive.llsp3',
-  'challenge-2': 'Challenges/2 Turn.llsp3',
-  'challenge-3': 'Challenges/3 Opening-1.llsp3',
-  'challenge-4': 'Challenges/4 Seek.llsp3',
-  'challenge-5': 'Challenges/5 Charge.llsp3',
-  'challenge-6': 'Challenges/6 Edge.llsp3',
-  'challenge-7': 'Challenges/7 Touch.llsp3',
 }
+// learn path v2: scripts/make-challenges.mjs writes these, then each is opened and downloaded
+// again from the SPIKE web app (spike.legoeducation.com), which draws the real icon.svg
+const V2 = ['01 Drive', '02 Turn', '03 Opening', '04 Spin', '05 Eyes', '06 Charge', '07 Message', '08 Seek', '09 Match', '10 Light', '11 Ring', '12 Hit', '13 Ring and hit', '14 Variable']
+V2.forEach((name, i) => { projects[`challenge-${i + 1}`] = `Challenges v2/${name}.llsp3` })
 
 mkdirSync(OUT, { recursive: true })
 for (const [key, file] of Object.entries(projects)) {
