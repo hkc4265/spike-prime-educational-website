@@ -56,7 +56,7 @@ export const PHASES = [
     does: 'Seeing the white edge or feeling a hit makes the robot back up one rotation and go back to searching.',
     sensor: 'Light sensors C + D, force sensor F',
     binder: ['light', 'Light Sensors'],
-    challenge: [11, 'Challenges 11 and 13'],
+    challenge: [12, 'Challenges 12 and 14'],
     tip: 'Mount the light sensors about 2 inches in front of the wheels, so the robot sees the line before its wheels reach it.',
   },
 ]

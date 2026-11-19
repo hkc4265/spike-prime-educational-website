@@ -10,7 +10,8 @@ export const BINDER_LINKS = [
 export const PAGE_LINKS = [
   ['rules.html', 'Rules'],
   ['learn.html', 'Learn'],
-  ['day2.html', 'Day 2'],
+  ['wiring.html', 'Wiring'],
+  ['connect.html', 'Connect'],
 ]
 
 // Sticky top bar shared by every page. `links` are [href, label] pairs;

@@ -7,7 +7,7 @@
 //
 // Fields:
 //   title    what the robot does when it works
-//   day      which class day it belongs to (2 = the Day 2 page; later = after Day 2)
+//   day      which class day it belongs to (2 = Day 2, 3 = later days); groups the list on the left
 //   minutes  rough class time
 //   goal     one sentence: what to build
 //   from     what to start from, when it is not a fresh project
@@ -23,13 +23,13 @@
 //   further  an optional extra for pairs who finish early
 
 export const BEFORE = [
-  'Plug every cable into its port: A left wheel, B right wheel, C and D light sensors, E distance sensor, F force sensor.',
-  'Open spike.legoeducation.com, pick SPIKE Prime and start a Word Blocks project named with your team name plus "Sumo". The Day 2 page has a click-through for every step.',
+  'Plug every cable into its port, as the Wiring page shows: A left wheel, B right wheel, C and D light sensors, E distance sensor, F force sensor.',
+  'Open spike.legoeducation.com, pick SPIKE Prime and start a Word Blocks project named with your team name plus "Sumo". The Connect page has a click-through for every step.',
   'Connect the hub with Bluetooth. You will keep adding to this one project, or start a fresh one when a challenge says so.',
 ]
 
 // Blocks from the More Movement extension are hidden until it is switched on.
-const MORE_MOVEMENT = 'More Movement blocks are hidden at first: click the extensions button in the bottom left corner and pick More Movement. The click-through above shows where.'
+const MORE_MOVEMENT = 'More Movement blocks are hidden at first: click the extensions button in the bottom left corner and pick More Movement. The click-through in Challenge 4 shows where.'
 
 // The blocks every program starts with.
 const SETUP_STEPS = (speed, note) => [
@@ -98,13 +98,13 @@ export const CHALLENGES = [
     goal: 'Wait 3 seconds, then pivot off the start line.',
     from: 'Start from your Challenge 2 program.',
     facts: [['Speed', '100%'], ['Wait', '3 s'], ['Opening', 'right: 50, 1.6 rotations']],
-    concept: ['The start rules', 'Robots start facing away from each other and must wait three seconds before moving. The first move has to be an arc at least as wide as the robot, or a drive to the white line followed by a spin. A pivot turn on one wheel is an arc, so it counts.'],
+    concept: ['The start rules', 'Robots start facing away from each other and must wait three seconds before moving. The first move has to be an arc at least as wide as the robot, or a drive to the white line followed by a spin. A pivot turn on one wheel is an arc, so it counts. Never turn the dial past right: 50 or left: 50: beyond 50 the inside wheel runs backward and the robot spins on the spot, which is not a legal first move. You can turn it less, like right: 30, for a wider arc.'],
     code: {
       src: 'code/challenge-3.svg',
       steps: [
         ['set movement speed to 100 %', 'movement', 'Change 50 to 100. In a match you want all the speed and pushing power you can get.'],
         ['wait 3 seconds', 'control', 'Snap it under the speed block, before the turn.'],
-        ['move right: 50 for 1.6 rotations', 'movement', 'Your turn block from Challenge 2, changed to 1.6 rotations so the robot ends up angled off the line.'],
+        ['move right: 50 for 1.6 rotations', 'movement', 'Your turn block from Challenge 2, changed to 1.6 rotations so the robot ends up angled off the line. 50 is the most it can be; a smaller number makes a wider arc.'],
       ],
     },
     test: 'Press play and count out loud. The robot should sit still for three seconds, then swing off to the right.',
@@ -122,14 +122,14 @@ export const CHALLENGES = [
     minutes: 8,
     goal: 'After the opening, make the robot spin on the spot and keep spinning.',
     from: 'Start from your Challenge 3 program.',
-    facts: [['Left wheel', '23%'], ['Right wheel', '-23%'], ['Loop', 'Forever']],
+    facts: [['Left wheel', '23% (recommended)'], ['Right wheel', '-23% (recommended)'], ['Loop', 'Forever']],
     concept: ['Loops', 'A forever block runs the blocks inside it again and again until you stop the program. Anything that needs checking all match long, like "can I see the opponent?", will go inside it.'],
     walk: 'extensions',
     code: {
       src: 'code/challenge-4.svg',
       steps: [
         ['forever', 'control', 'Snap it under your opening move. It wraps around the blocks you put inside it.'],
-        ['start moving at 23 -23 % speed', 'moremovement', 'Put it inside the forever loop. One wheel goes forward and the other backward, so the robot spins without going anywhere. ' + MORE_MOVEMENT],
+        ['start moving at 23 -23 % speed', 'moremovement', 'Put it inside the forever loop. One wheel goes forward and the other backward, so the robot spins without going anywhere. 23 and -23 are just the speeds we recommend: keep the two numbers the same size with opposite signs, and try others. ' + MORE_MOVEMENT],
       ],
     },
     test: 'Press play. After the wait and the opening turn, the robot should keep turning slowly on the spot until you press stop.',
@@ -309,16 +309,40 @@ export const CHALLENGES = [
   {
     n: 11,
     day: 3,
+    title: 'Meet the green blocks',
+    minutes: 8,
+    goal: 'Use an or block to watch both light sensors at once: back away if either one sees white.',
+    from: 'Start from your Challenge 10 program.',
+    facts: [['Sensor ports', 'C and D'], ['Block', 'or'], ['Back up', '1 rotation']],
+    concept: ['What the green blocks do', 'The green Operators blocks work with answers. A sensor block asks a yes-or-no question, like "is C white?". An or block holds two questions and says yes if either one is yes. An and block says yes only if both are. The not block flips yes to no.'],
+    code: {
+      src: 'code/challenge-11.svg',
+      steps: [
+        ['or', 'operators', 'Drag the C is color white block out of the if block, and put an or block in its place.'],
+        ['C is color white', 'sensors', 'Into the left side of the or.'],
+        ['D is color white', 'sensors', 'Into the right side: the same block, with port D.'],
+      ],
+    },
+    test: 'Press play and slide the robot onto white tape, first with the left sensor, then with the right. Either one should make it back away.',
+    match: 'The robot can reach the edge at an angle, with only one corner over the line. Watching both sensors catches it either way. The next challenge uses an or to end a charge.',
+    stuck: [
+      ['Only one side works.', 'Check one side of the or says C and the other says D, and both sensors are plugged in.'],
+    ],
+    further: 'Swap the or for an and. When does the robot back up now? Why would that be worse in a match?',
+  },
+  {
+    n: 12,
+    day: 3,
     title: 'Stay in the ring',
     minutes: 15,
     goal: 'Add the light sensor to the match program: stop a charge at the white line, and back away from it.',
     from: 'Start from your Challenge 9 program.',
     facts: [['Sensor port', 'C or D'], ['Edge color', 'White'], ['Then', 'broadcast seeking']],
     code: {
-      src: 'code/challenge-11.svg',
+      src: 'code/challenge-12.svg',
       wide: true,
       steps: [
-        ['or', 'operators', 'Drag an or block into the repeat until gap and put your farther than block on its left side.'],
+        ['or', 'operators', 'The same green or block as Challenge 11. Drag one into the repeat until gap and put your farther than block on its left side.'],
         ['C is color white', 'sensors', 'Put it on the right side of the or. Now the charge ends if the opponent is gone or the robot reaches the white line, whichever happens first.'],
         ['if C is color white', 'control', 'A second if block in the forever loop, under the first one.'],
         ['move ↓ for 1 rotations', 'movement', 'Inside the new if block, to back away from the edge.'],
@@ -334,7 +358,7 @@ export const CHALLENGES = [
     further: 'White pieces on the front of your robot can trick an opponent\'s light sensor into backing away. Where would you put them?',
   },
   {
-    n: 12,
+    n: 13,
     day: 3,
     title: 'Feel a hit',
     minutes: 10,
@@ -342,7 +366,7 @@ export const CHALLENGES = [
     from: 'Start a new project, so the force sensor is the only thing going on.',
     facts: [['Sensor port', 'F'], ['Trigger', 'Pressed'], ['Back up', '1 rotation']],
     code: {
-      src: 'code/challenge-12.svg',
+      src: 'code/challenge-13.svg',
       steps: [
         ...SETUP_STEPS(50, 'Half speed, so it is easy to watch.'),
         ['forever', 'control', 'Under the speed block.'],
@@ -359,15 +383,15 @@ export const CHALLENGES = [
     further: 'Try "is hard pressed" instead of "is pressed". When would you want the robot to ignore a light bump?',
   },
   {
-    n: 13,
+    n: 14,
     day: 3,
     title: 'Watch the edge and feel hits',
     minutes: 10,
     goal: 'Add the force sensor to your Stay in the ring program.',
-    from: 'Start from your Challenge 11 program.',
+    from: 'Start from your Challenge 12 program.',
     facts: [['Sensor port', 'F'], ['Back up', '1 rotation'], ['Then', 'broadcast seeking']],
     code: {
-      src: 'code/challenge-13.svg',
+      src: 'code/challenge-14.svg',
       wide: true,
       steps: [
         ['if F is pressed', 'control', 'A third if block in the forever loop, under the edge check.'],
@@ -383,35 +407,40 @@ export const CHALLENGES = [
     further: 'Run it against another team\'s robot. What does your robot do badly?',
   },
   {
-    n: 14,
+    n: 15,
     day: 3,
-    title: 'Keep a number in a variable',
+    title: 'Wait for the button',
     minutes: 10,
-    goal: 'Store the charge distance in a variable, so you can change it in one place.',
-    from: 'Start from your Challenge 5 program (Meet the eyes).',
-    facts: [['Variable', 'Charge distance'], ['Value', '20']],
-    concept: ['Variables', 'A variable is a named box that holds a value. Put the number in the box once, then use the box everywhere the number is needed. Change the box and every block that uses it changes too.'],
+    goal: 'Make the spin wait until you press the hub\'s left button, using a variable called Seeking.',
+    from: 'Start from your Challenge 7 program (Send a message).',
+    facts: [['Variable', 'Seeking'], ['Starts as', 'NO'], ['Button', 'Left, on the hub']],
+    concept: ['Variables', 'A variable is a named box that holds a value. Here the box is called Seeking and holds YES or NO. The setup sets it to NO, the spin only runs while it says YES, and pressing the button changes it to YES. The robot is ready the moment you press play, but it does nothing until you say go.'],
     code: {
-      src: 'code/challenge-14.svg',
+      src: 'code/challenge-15.svg',
+      wide: true,
       steps: [
-        ['set Charge distance to 20', 'variables', 'Click Make a Variable and name it Charge distance. Snap its set block under when program starts.'],
-        ['Charge distance', 'variables', 'Drag the round Charge distance block into the number slot of E is closer than, in place of 20.'],
+        ['set Seeking to NO', 'variables', 'Click Make a Variable and name it Seeking. Snap its set block right under when program starts and type NO.'],
+        ['if then', 'control', 'In the seeking stack, put an if block inside the forever loop and move the spin inside the if.'],
+        ['Seeking = YES', 'operators', 'Drop a green = block into the if, put the round Seeking variable on its left and type YES on its right.'],
+        ['when left Button pressed', 'events', 'A third stack of its own. Pick left and pressed.'],
+        ['set Seeking to YES', 'variables', 'Under the button block. Pressing the button flips the box to YES, and the spin starts.'],
       ],
     },
-    test: 'It should work exactly like Challenge 5. Then change the set block to 10 and test again: the robot should only follow a hand that is very close.',
-    match: 'The match program checks the distance in two places. With a variable, you tune both at once.',
+    test: 'Press play. The robot should sit still. Press the left button on the hub, and it should start spinning.',
+    match: 'Our full match program works the same way with a variable called Start Sequence: the search cannot start until the setup and the opening are done.',
     stuck: [
-      ['It never moves.', 'Check the set block is above the forever loop and its value is a number, like 20.'],
+      ['It spins straight away.', 'The set Seeking to NO block must be at the top of the setup stack, and the if must check for YES.'],
+      ['Pressing the button does nothing.', 'Check the YES in the = block and the YES in the set block are spelled exactly the same.'],
     ],
-    further: 'Use the Charge distance variable in your Challenge 13 program, in both distance blocks.',
+    further: 'Add a when right Button pressed stack that sets Seeking back to NO. Now you have a stop button too. Does the robot stop spinning straight away? Why not?',
   },
   {
-    n: 15,
+    n: 16,
     day: 3,
     title: 'Put it together',
     minutes: 20,
     goal: 'Split the opening into its own message and guard the search with a variable, the way our robot\'s Full Sumo Code does.',
-    from: 'Start from your Challenge 13 program, or open the Full Sumo Code and compare it with yours.',
+    from: 'Start from your Challenge 14 program, or open the Full Sumo Code and compare it with yours.',
     facts: [['Messages', 'Opening, Seek Sequence'], ['Variable', 'Start Sequence']],
     code: {
       src: 'code/full.svg',
@@ -423,7 +452,7 @@ export const CHALLENGES = [
       ],
       wide: true,
     },
-    test: 'Run it in the ring against another robot. It should behave like Challenge 13, with the opening as its own stack.',
+    test: 'Run it in the ring against another robot. It should behave like Challenge 14, with the opening as its own stack.',
     match: 'This is the program our robot competes with. Splitting it into messages makes each behavior easy to find and change on its own.',
     stuck: [
       ['It starts searching before the opening.', 'Check Start Sequence is set to NO only at the end of setup, and the seek stack checks for NO.'],

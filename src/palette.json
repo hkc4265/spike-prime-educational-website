@@ -1,0 +1,56 @@
+{
+ "width": 64,
+ "height": 680,
+ "categories": [
+  {
+   "name": "MOTORS",
+   "label": 7.06,
+   "dot": 3.53
+  },
+  {
+   "name": "MOVEMENT",
+   "label": 17.06,
+   "dot": 13.53
+  },
+  {
+   "name": "LIGHT",
+   "label": 27.06,
+   "dot": 23.53
+  },
+  {
+   "name": "SOUND",
+   "label": 37.06,
+   "dot": 33.53
+  },
+  {
+   "name": "EVENTS",
+   "label": 47.06,
+   "dot": 43.53
+  },
+  {
+   "name": "CONTROL",
+   "label": 57.06,
+   "dot": 53.53
+  },
+  {
+   "name": "SENSORS",
+   "label": 67.06,
+   "dot": 63.53
+  },
+  {
+   "name": "OPERATORS",
+   "label": 77.06,
+   "dot": 73.53
+  },
+  {
+   "name": "VARIABLES",
+   "label": 87.06,
+   "dot": 83.53
+  },
+  {
+   "name": "MY BLOCKS",
+   "label": 97.06,
+   "dot": 93.53
+  }
+ ]
+}

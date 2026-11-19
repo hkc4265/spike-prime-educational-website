@@ -22,7 +22,7 @@ const projects = {
 }
 // learn path v2: scripts/make-challenges.mjs writes these, then each is opened and downloaded
 // again from the SPIKE web app (spike.legoeducation.com), which draws the real icon.svg
-const V2 = ['01 Drive', '02 Turn', '03 Opening', '04 Spin', '05 Eyes', '06 Charge', '07 Message', '08 Seek', '09 Match', '10 Light', '11 Ring', '12 Hit', '13 Ring and hit', '14 Variable']
+const V2 = ['01 Drive', '02 Turn', '03 Opening', '04 Spin', '05 Eyes', '06 Charge', '07 Message', '08 Seek', '09 Match', '10 Light', '11 Green', '12 Ring', '13 Hit', '14 Ring and hit', '15 Variable']
 V2.forEach((name, i) => { projects[`challenge-${i + 1}`] = `Challenges v2/${name}.llsp3` })
 
 mkdirSync(OUT, { recursive: true })

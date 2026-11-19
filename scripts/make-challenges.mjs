@@ -100,6 +100,13 @@ const B = {
   setVariable: (v, value) => ({ opcode: 'data_setvariableto', fields: { VARIABLE: () => [v, names.variable(v, value)] }, inputs: { VALUE: { raw: () => [1, [10, String(value)]] } } }),
   // a variable dropped into a number slot (the 20 is what shows if it is pulled out again)
   variable: (v) => ({ raw: () => [3, [12, v, names.variable(v)], [4, '20']] }),
+  // the hub's own buttons: 'left' or 'right'
+  whenButton: (button) => ({ opcode: 'flipperevents_whenButton', fields: { BUTTON: [button, null], EVENT: ['pressed', null] } }),
+  // "<variable> = <text>", as in the Full Sumo Code's Start Sequence check
+  varEquals: (v, text) => ({
+    opcode: 'operator_equals',
+    inputs: { OPERAND1: { raw: () => [3, [12, v, names.variable(v)], [10, '']] }, OPERAND2: { raw: () => [1, [10, text]] } },
+  }),
 }
 
 // Per-project registry of broadcast and variable ids, reset by `project`.
@@ -152,7 +159,8 @@ function project(template, { name, scripts, extensions }) {
   names.broadcasts = {}
   names.variables = {}
   // side by side, so a second "when I receive" stack sits to the right of the setup stack
-  scripts.forEach((stack, i) => build(blocks, stack, null, { x: i * 520, y: 0 }))
+  // (a third stack goes under the first, so the picture stays two stacks wide)
+  scripts.forEach((stack, i) => build(blocks, stack, null, { x: (i % 2) * 520, y: Math.floor(i / 2) * 340 }))
   const [stage, sprite] = p.targets
   stage.broadcasts = Object.fromEntries(Object.entries(names.broadcasts).map(([msg, id]) => [id, msg]))
   stage.variables = {}
@@ -230,15 +238,21 @@ const challenges = {
   '09 Match': matchProgram(),
   // The light sensor on its own: push the robot onto white by hand and it backs off.
   '10 Light': [B.whenProgramStarts(), ...motors(50), B.forever([B.if(atEdge(), [backUp()])])],
-  '11 Ring': matchProgram({ ring: true }),
+  // The green Operators blocks on their own: an or watches both light sensors at once.
+  '11 Green': [B.whenProgramStarts(), ...motors(50), B.forever([B.if(B.or(B.isColor('C', WHITE), B.isColor('D', WHITE)), [backUp()])])],
+  '12 Ring': matchProgram({ ring: true }),
   // The force sensor on its own.
-  '12 Hit': [B.whenProgramStarts(), ...motors(50), B.forever([B.if(B.isPressed('F'), [backUp()])])],
-  '13 Ring and hit': matchProgram({ ring: true, hits: true }),
-  // A variable with just the distance sensor: the charge distance lives in one place.
-  '14 Variable': [
-    B.whenProgramStarts(), B.setVariable('Charge distance', 20), ...motors(50),
-    B.forever([B.ifElse(B.isDistance('E', '<', B.variable('Charge distance'), 'inches'), [B.startMove('forward')], [B.stopMove()])]),
-  ],
+  '13 Hit': [B.whenProgramStarts(), ...motors(50), B.forever([B.if(B.isPressed('F'), [backUp()])])],
+  '14 Ring and hit': matchProgram({ ring: true, hits: true }),
+  // A variable where it gets used: Challenge 7's spin waits until Seeking is YES, and the hub's
+  // left button sets it (the Full Sumo Code's Start Sequence works the same way).
+  '15 Variable': {
+    scripts: [
+      [B.whenProgramStarts(), B.setVariable('Seeking', 'NO'), ...motors(100), B.broadcast(SEEK)],
+      [B.whenIReceive(SEEK), B.forever([B.if(B.varEquals('Seeking', 'YES'), [spin()])])],
+      [B.whenButton('left'), B.setVariable('Seeking', 'YES')],
+    ],
+  },
 }
 
 // Hardware extensions the blocks use (control_, operator_ and the like are built in).

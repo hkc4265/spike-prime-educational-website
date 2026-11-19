@@ -450,24 +450,6 @@ p, li { text-wrap: pretty; }
   .path li > a, .done-toggle, .next-link { transition: none; }
 }
 
-/* Day 2 page (day2.html): projected at the front of the room and open on students' laptops,
-   so the type runs a step larger than the learn page and every block reads from the back row */
-.day-head .lede { max-width: 60ch; }
-.agenda { list-style: none; margin: 40px 0 0; padding: 0; display: flex; gap: 4px; }
-.agenda li { flex: 1 1 0; min-width: 76px; }
-.agenda a, .agenda-cell {
-  display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 10px 10px 12px;
-  background: var(--cream-2); border-top: 3px solid var(--ink-4); border-radius: 0 0 var(--radius) var(--radius);
-  color: var(--ink); transition: background 0.18s ease;
-}
-.agenda a:hover { background: var(--paper); color: var(--ink); }
-.agenda .is-code a { border-top-color: var(--teal); }
-.agenda .is-maybe a { border-top-style: dashed; }
-.agenda .is-break .agenda-cell { background: transparent; color: var(--ink-3); }
-.agenda-time { font: 600 12px/1.3 var(--mono); color: var(--teal-text); }
-.agenda-label { font-size: 14px; font-weight: 700; line-height: 1.25; }
-.agenda-min { font: 500 11px/1.3 var(--mono); color: var(--ink-3); }
-
 .day { max-width: var(--content-width); margin: 0 auto; padding: 8px 40px 104px; }
 .day-block { padding: 64px 0; border-top: 1px solid var(--rule); scroll-margin-top: 49px; }
 .day-block:first-child { border-top: 0; }
@@ -498,70 +480,19 @@ p, li { text-wrap: pretty; }
 .day-checks { margin: 28px 0 0; padding-left: 22px; color: var(--ink-2); font-size: 17px; max-width: 75ch; }
 .day-checks li + li { margin-top: 8px; }
 
-.connect-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 28px; }
-.day-steps { margin: 0; padding-left: 24px; color: var(--ink-2); font-size: 17px; }
-.day-steps li { padding-left: 4px; }
-.day-steps li + li { margin-top: 10px; }
-.day-steps li::marker { font: 600 15px var(--mono); color: var(--teal-text); }
-.day-steps.is-big { font-size: 18px; }
 .day-alt { margin-top: 24px; }
-.day-alt .day-steps { padding: 0 24px 18px 48px; font-size: 16px; }
 
 /* clearing the hub reads left to right, like the clicks it describes */
 .clear-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .clear-steps li { background: var(--paper); border-radius: var(--radius); padding: 20px 22px 22px; font-size: 17px; color: var(--ink-2); }
 .clear-num { display: block; margin-bottom: 8px; font: 700 28px/1 var(--mono); color: var(--teal-text); }
 
-/* today's challenges: one row each, the whole row opens it on the learn page */
-.today { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.today a {
-  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 20px;
-  padding: 18px 24px; background: var(--paper); border-radius: var(--radius); color: var(--ink);
-  transition: box-shadow 0.18s ease;
-}
-.today a:hover { color: var(--ink); box-shadow: inset 4px 0 0 var(--teal); }
-.today a:active { transform: scale(0.995); }
-.today .is-maybe a { background: transparent; border: 1px dashed var(--ink-4); }
-.today-num { font: 700 36px/1 var(--mono); color: var(--teal-text); }
-.today-text { display: flex; flex-direction: column; gap: 4px; }
-.today-title { font-size: 21px; font-weight: 800; font-stretch: 105%; line-height: 1.2; }
-.today-tag { margin-left: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--ink-4); font-size: 12px; font-weight: 600; color: var(--ink-2); vertical-align: 3px; }
-.today-why { color: var(--ink-2); font-size: 16px; }
-.today-min { font: 500 14px/1 var(--mono); color: var(--ink-3); white-space: nowrap; }
-
-
-/* teacher fold-out: closed by default so it stays off the projector */
-.teacher { margin-top: 8px; border: 1px solid var(--rule); border-radius: var(--radius); }
-.teacher summary { padding: 18px 24px; font-weight: 700; cursor: pointer; }
-.teacher summary:focus-visible { outline: 2px solid var(--teal-text); outline-offset: -2px; border-radius: var(--radius); }
-.teacher-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: 8px 24px 28px; }
-.teacher h3 { font-size: 16px; font-weight: 700; margin: 0 0 10px; }
-.teacher ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
-.teacher li + li { margin-top: 8px; }
-.run-sheet { width: 100%; border-collapse: collapse; font-size: 14px; }
-.run-sheet th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-3); padding: 0 8px 6px 0; }
-.run-sheet td { padding: 5px 8px 5px 0; color: var(--ink-2); vertical-align: top; }
-.run-sheet td:first-child, .run-sheet td:last-child { font-family: var(--mono); color: var(--teal-text); white-space: nowrap; }
-.run-sheet tbody tr:last-child td { padding-top: 10px; border-top: 1px solid var(--rule); }
-.pacing { margin: 0; }
-.pacing dt { font-weight: 600; font-size: 15px; }
-.pacing dd { margin: 2px 0 14px; color: var(--ink-2); font-size: 15px; }
-
 @media (max-width: 1100px) {
   .port-grid { grid-template-columns: minmax(0, 1fr); }
-  .teacher-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+
 }
 @media (max-width: 900px) {
-  .agenda { flex-direction: column; gap: 4px; }
-  .agenda a, .agenda-cell {
-    flex-direction: row; align-items: baseline; gap: 12px; padding: 8px 14px;
-    border-top: 0; border-left: 3px solid var(--ink-4); border-radius: 0 var(--radius) var(--radius) 0;
-  }
-  .agenda .is-code a { border-left-color: var(--teal); }
-  .agenda .is-maybe a { border-left-style: dashed; }
-  .agenda-time { flex: 0 0 3em; }
-  .agenda-min { margin-left: auto; }
-  .connect-cols, .day-match { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
   .clear-steps { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
@@ -570,14 +501,7 @@ p, li { text-wrap: pretty; }
   .day-lede { font-size: 17px; }
   .port-card { grid-template-columns: minmax(0, 1fr); }
   .port-card-body { padding: 0 20px 20px; }
-  .today a { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 16px 18px; }
-  .today-num { font-size: 26px; }
-  .today-min { grid-column: 2; }
-  .today-title { font-size: 18px; }
-  .teacher-body { padding: 4px 18px 22px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .agenda a, .today a { transition: none; }
+
 }
 
 /* click-through (src/ClickThrough.jsx): a screenshot per click, the button to press ringed */
@@ -616,18 +540,9 @@ p, li { text-wrap: pretty; }
 .ct-dots button[aria-current] { background: var(--teal-deep); transform: scale(1.3); }
 .ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .day-alt-body { padding: 0 16px 16px; max-width: 760px; }
-.day-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-.day-rings { margin-top: 32px; max-width: 560px; }
+
 .challenge-walk { margin: 0 0 32px; max-width: 760px; }
 
-/* block color legend, the first challenge */
-.legend { margin: 0 0 32px; padding: 20px 24px 22px; background: var(--paper); border-radius: var(--radius); }
-.legend h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
-.legend > p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; max-width: 70ch; }
-.legend dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 28px; }
-.legend dt { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
-.legend dt .block-chip { width: 14px; height: 14px; border-radius: 4px; }
-.legend dd { margin: 2px 0 0 22px; color: var(--ink-2); font-size: 14px; }
 
 /* learn path list: a day heading above the first challenge of each day */
 .path-day { display: block; margin: 18px 12px 4px; font: 600 12px/1.3 var(--mono); color: var(--ink-3); }
@@ -635,12 +550,125 @@ p, li { text-wrap: pretty; }
 @media (max-width: 1100px) {
   .ct-pair { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 900px) {
-  .day-match { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .ct-nav > button { transition: none; }
 }
 @media (max-width: 1100px) and (min-width: 901px) {
   .clear-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* compact challenge (preview, learn.html?compact): the build-and-test path stays open, the rest
+   folds away. Depth reads as shading: a fold-out's bar is cream-2, what opens under it is paper. */
+.cc-facts { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cc-facts li { padding: 6px 12px; border-radius: 999px; background: var(--paper); font: 600 14px/1.4 var(--mono); color: var(--teal-darkest); }
+.cc-facts li span { font: 500 12px/1.4 var(--sans); color: var(--ink-3); margin-right: 4px; }
+.is-compact .build { margin-bottom: 20px; }
+.cc-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.cc-steps li { counter-increment: step; border-top: 1px solid var(--rule); }
+.cc-steps li:first-child { border-top: 0; }
+.cc-steps summary {
+  display: grid; grid-template-columns: 1.6em 10px minmax(0, 1fr) auto; align-items: center; column-gap: 10px;
+  padding: 10px 0; cursor: pointer; list-style: none;
+}
+.cc-steps summary::-webkit-details-marker { display: none; }
+.cc-steps summary::before { content: counter(step); font: 600 13px/1 var(--mono); color: var(--teal-text); }
+.cc-steps .block-name { font: 600 14px/1.4 var(--mono); }
+.cc-where { font-size: 12px; color: var(--ink-3); }
+.cc-where::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s ease; }
+.cc-steps details[open] .cc-where::after { transform: translateY(1px) rotate(-135deg); }
+.cc-steps summary:hover .block-name { color: var(--teal-deep); }
+.cc-steps summary:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; border-radius: 6px; }
+.cc-steps details p { margin: 0 0 12px calc(1.6em + 20px + 10px); color: var(--ink-2); font-size: 15px; }
+.cc-hint { margin: 6px 0 0; font-size: 13px; color: var(--ink-3); }
+.cc-test { background: var(--paper); border-radius: var(--radius); padding: 18px 22px 20px; margin-bottom: 12px; }
+.cc-test h3 { margin: 0 0 6px; }
+.cc-test p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 75ch; }
+.cc-more { border-radius: var(--radius); overflow: hidden; background: var(--cream-2); border: 1px solid var(--rule); }
+.cc-more details + details { border-top: 1px solid var(--rule); }
+.cc-more summary { display: flex; justify-content: space-between; align-items: center; padding: 13px 20px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+.cc-more summary::-webkit-details-marker { display: none; }
+.cc-more summary::after { content: '+'; font: 500 18px/1 var(--mono); color: var(--teal-text); }
+.cc-more details[open] summary::after { content: '−'; }
+.cc-more summary:hover { color: var(--teal-deep); }
+.cc-more summary:focus-visible { outline: 2px solid var(--teal-text); outline-offset: -2px; }
+.cc-more-body { background: var(--paper); padding: 4px 20px 18px; color: var(--ink-2); font-size: 15px; }
+.cc-more-body > p { margin: 8px 0 0; max-width: 75ch; }
+.cc-more-body .ct { margin-top: 12px; border: 1px solid var(--rule); }
+.cc-stuck { margin: 8px 0 0; }
+.cc-stuck dt { font-weight: 600; color: var(--ink); }
+.cc-stuck dd { margin: 2px 0 12px; }
+@media (prefers-reduced-motion: reduce) { .cc-where::after { transition: none; } }
+/* the compact list sits inside .build-steps: drop that list's own numbers and grid */
+.build-steps .cc-steps li { display: block; padding: 0; }
+.build-steps .cc-steps li::before { content: none; }
+
+/* block color map (src/BlockColorMap.jsx): the app's real category strip, a leader line from each
+   dot to what that color is for */
+.bcm { margin: 0 0 32px; padding: 20px 24px 24px; background: var(--paper); border-radius: var(--radius); }
+.bcm h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+.bcm-intro { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+.bcm-map { position: relative; max-width: 720px; }
+.bcm-map img { display: block; width: 64px; height: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--rule); background: #fff; }
+.bcm-map ul { list-style: none; margin: 0; padding: 0; }
+.bcm-map li { position: absolute; left: 46px; right: 0; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; }
+.bcm-line { flex: 0 0 48px; height: 0; border-top: 1.5px solid var(--ink-4); position: relative; }
+.bcm-line::before { content: ''; position: absolute; left: -3px; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+.bcm-text { font-size: 15px; line-height: 1.35; color: var(--ink-2); }
+.bcm-text strong { color: var(--ink); margin-right: 4px; }
+.bcm-map li.is-off .bcm-text { color: var(--ink-3); }
+.bcm-map li.is-off .bcm-text strong { color: var(--ink-3); font-weight: 600; }
+.bcm-map li.is-off em { font-style: normal; }
+@media (max-width: 720px) {
+  .bcm { padding: 18px 16px 20px; }
+  .bcm-line { flex-basis: 20px; }
+  .bcm-text { font-size: 14px; }
+}
+
+/* ---------- First 30 minutes (start.html) ---------- */
+.st-plan { list-style: none; margin: 32px 0 0; padding: 0; display: flex; gap: 6px; }
+.st-plan li { flex: 1 1 0; min-width: 0; }
+.st-plan a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; height: 100%;
+  padding: 12px 14px 14px; background: var(--paper); border-radius: var(--radius); box-shadow: 0 0 0 1px var(--rule);
+  color: var(--ink); text-decoration: none;
+}
+.st-plan a:hover { box-shadow: 0 0 0 1px var(--teal); color: var(--ink); }
+.st-plan-num { grid-row: span 2; font: 700 22px/1 var(--mono); color: var(--teal-text); }
+.st-plan-title { font-weight: 700; font-size: 15px; line-height: 1.25; }
+.st-plan-min { font: 500 13px/1.4 var(--mono); color: var(--ink-3); margin-top: 4px; }
+.st-plan li.is-done a { background: var(--teal-darkest); box-shadow: none; color: #fff; }
+.st-plan li.is-done .st-plan-num, .st-plan li.is-done .st-plan-min { color: #bfe9e6; }
+
+.st-block h3 { margin-top: 0; }
+.st-sub { margin-top: 40px !important; }
+.st-done { margin-top: 36px; }
+.st-note-top { margin: 0 0 16px; }
+.st-rules { margin-top: 8px; }
+
+.st-build { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+.st-build img { width: 100%; height: auto; display: block; background: var(--paper); border-radius: var(--radius); }
+.st-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.st-checks label {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: var(--paper);
+  border-radius: var(--radius); font-size: 16px; color: var(--ink-2); cursor: pointer;
+}
+.st-checks input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--teal-deep); cursor: pointer; }
+.st-checks label:has(input:checked) { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-4); }
+
+.st-quiz { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 820px; counter-reset: q; }
+.st-quiz li { counter-increment: q; }
+.st-quiz details { background: var(--paper); border-radius: var(--radius); }
+.st-quiz summary { display: flex; gap: 12px; padding: 14px 18px; font-weight: 600; cursor: pointer; list-style: none; }
+.st-quiz summary::-webkit-details-marker { display: none; }
+.st-quiz summary::before { content: counter(q); font: 700 15px/1.5 var(--mono); color: var(--teal-text); }
+.st-quiz summary::after { content: 'Answer'; margin-left: auto; flex: none; font: 500 13px/1.7 var(--mono); color: var(--ink-3); }
+.st-quiz details[open] summary::after { content: 'Hide'; }
+.st-quiz summary:focus-visible { outline: 2px solid var(--teal-text); outline-offset: -2px; border-radius: var(--radius); }
+.st-quiz p { margin: 0; padding: 0 18px 16px 44px; color: var(--teal-darkest); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .st-plan { flex-wrap: wrap; }
+  .st-plan li { flex: 1 1 140px !important; }
+  .st-build { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }

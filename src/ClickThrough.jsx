@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { WALKTHROUGHS } from './walkthroughs.js'
+import { asset } from './asset.js'
 
 // A screenshot slideshow of the SPIKE app: one click per step, the thing to click ringed.
 // Back/Next buttons, the step dots, or the arrow keys (while it has focus) move between steps.
@@ -14,7 +15,7 @@ export default function ClickThrough({ id }) {
   // warm the next screenshot so Next never flashes an empty frame
   useEffect(() => {
     const next = walk.steps[i + 1]
-    if (next?.img) { const im = new Image(); im.src = next.img }
+    if (next?.img) { const im = new Image(); im.src = asset(next.img) }
   }, [i, walk])
 
   const onKey = (e) => {
@@ -31,7 +32,7 @@ export default function ClickThrough({ id }) {
       <div className="ct-stage">
         {step.img ? (
           <>
-            <img src={step.img} alt={`SPIKE app: ${step.text}`} width="1200" height="750" decoding="async" />
+            <img src={asset(step.img)} alt={`SPIKE app: ${step.text}`} width="1200" height="750" decoding="async" />
             {step.ring && (
               <span
                 key={i}

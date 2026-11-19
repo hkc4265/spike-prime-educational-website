@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { BEFORE, CHALLENGES } from './challenges.js'
 import ClickThrough from './ClickThrough.jsx'
+import { asset, isOffline } from './asset.js'
+import BlockColorMap from './BlockColorMap.jsx'
 
 // SPIKE's own palette colors, so a step's chip matches the category students click in the app.
 const PALETTE = {
@@ -13,30 +15,6 @@ const PALETTE = {
   variables: ['Variables', '#FF9835'],
 }
 
-// What each block color is for, in the order the categories sit in the app's block list.
-const LEGEND = [
-  ['Motors', '#0090F5', 'One motor at a time. We drive with Movement blocks instead.'],
-  ['Movement', '#FF4CCD', 'Both wheels together: drive, turn, set speed.'],
-  ['Events', '#F5C402', 'Start things: when program starts, broadcast a message.'],
-  ['Control', '#FFB515', 'Wait, repeat, forever, and if blocks that make choices.'],
-  ['Sensors', '#34CCF1', 'Questions about the world: is something close? is it white?'],
-  ['Operators', '#00B94D', 'Combine answers, like this or that.'],
-  ['Variables', '#FF9835', 'Named boxes that hold a value.'],
-]
-
-function Legend() {
-  return (
-    <aside className="legend" aria-labelledby="legend-title">
-      <h3 id="legend-title">What the colors mean</h3>
-      <p>Every block's color tells you which section of the block list it lives in. Click a colored dot on the left side of the app to jump to that section.</p>
-      <dl>
-        {LEGEND.map(([name, color, what]) => (
-          <div key={name}><dt><span className="block-chip" style={{ background: color }} aria-hidden="true" />{name}</dt><dd>{what}</dd></div>
-        ))}
-      </dl>
-    </aside>
-  )
-}
 
 const DAY_LABEL = { 2: 'Day 2', 3: 'Later days' }
 
@@ -85,7 +63,7 @@ function Challenge({ c, next, done, onToggle }) {
         {c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
 
-      {c.legend && <Legend />}
+      {c.legend && <BlockColorMap />}
 
       {c.concept && (
         <aside className="concept">
@@ -99,9 +77,16 @@ function Challenge({ c, next, done, onToggle }) {
       <div className={'build' + (c.code.wide ? ' is-wide' : '')}>
         <figure className="code-card">
           <figcaption className="code-card-title">Your finished program</figcaption>
-          <a className={'code-card-blocks' + (c.code.wide ? ' is-wide' : '')} href={c.code.src} target="_blank" rel="noreferrer" title="Open full size">
-            <img src={c.code.src} alt={`SPIKE word blocks for challenge ${c.n}: ${c.title}`} loading="lazy" decoding="async" />
-          </a>
+          {isOffline() ? (
+            // a data URL cannot be opened in a tab of its own, so the offline file shows it in place
+            <div className={'code-card-blocks' + (c.code.wide ? ' is-wide' : '')}>
+              <img src={asset(c.code.src)} alt={`SPIKE word blocks for challenge ${c.n}: ${c.title}`} decoding="async" />
+            </div>
+          ) : (
+            <a className={'code-card-blocks' + (c.code.wide ? ' is-wide' : '')} href={c.code.src} target="_blank" rel="noreferrer" title="Open full size">
+              <img src={c.code.src} alt={`SPIKE word blocks for challenge ${c.n}: ${c.title}`} loading="lazy" decoding="async" />
+            </a>
+          )}
         </figure>
         <div className="build-steps">
           <h3>Build it</h3>
@@ -148,6 +133,84 @@ function Challenge({ c, next, done, onToggle }) {
   )
 }
 
+// Compact layout (preview: learn.html?compact): only what a pair needs to build and test is open;
+// the idea behind it, why it matters, help and extras sit in fold-outs, and each block's tip
+// opens when you click the block.
+function CompactChallenge({ c, next, done, onToggle }) {
+  const more = [
+    (c.concept || c.walk) && ['How it works', (
+      <>
+        {c.concept && <p>{c.concept[1]}</p>}
+        {c.walk && <ClickThrough id={c.walk} />}
+      </>
+    )],
+    ['Why it matters', <p>{c.match}</p>],
+    ['Stuck?', <dl className="cc-stuck">{c.stuck.map(([p, f]) => <div key={p}><dt>{p}</dt><dd>{f}</dd></div>)}</dl>],
+    ['Go further', <p>{c.further}</p>],
+  ].filter(Boolean)
+
+  return (
+    <article className="challenge is-compact" id={anchor(c.n)} aria-labelledby={`${anchor(c.n)}-title`}>
+      <p className="challenge-meta"><span>Challenge {c.n}</span><span>About {c.minutes} min</span></p>
+      <h2 id={`${anchor(c.n)}-title`}>{c.title}</h2>
+      <p className="lede">{c.goal}</p>
+      <ul className="cc-facts" aria-label="Numbers for this challenge">
+        {c.facts.map(([k, v]) => <li key={k}><span>{k}</span> {v}</li>)}
+      </ul>
+      {c.legend && <BlockColorMap />}
+
+      <div className={'build' + (c.code.wide ? ' is-wide' : '')}>
+        <figure className="code-card">
+          <figcaption className="code-card-title">Your finished program</figcaption>
+          <div className={'code-card-blocks' + (c.code.wide ? ' is-wide' : '')}>
+            <img src={asset(c.code.src)} alt={`SPIKE word blocks for challenge ${c.n}: ${c.title}`} loading="lazy" decoding="async" />
+          </div>
+        </figure>
+        <div className="build-steps">
+          <h3>Build it</h3>
+          {c.from && <p className="build-from">{c.from}</p>}
+          <ol className="cc-steps">
+            {c.code.steps.map(([block, cat, note]) => (
+              <li key={block + note}>
+                <details>
+                  <summary>
+                    <span className="block-chip" style={{ background: PALETTE[cat][1] }} aria-hidden="true" />
+                    <span className="block-name">{block}</span>
+                    <span className="cc-where">{PALETTE[cat][0]}</span>
+                  </summary>
+                  <p>{note}</p>
+                </details>
+              </li>
+            ))}
+          </ol>
+          <p className="cc-hint">Click a block for a tip.</p>
+        </div>
+      </div>
+
+      <section className="cc-test">
+        <h3>Test it</h3>
+        <p>{c.test}</p>
+        <label className="done-toggle">
+          <input type="checkbox" checked={done} onChange={() => onToggle(c.n)} />
+          <span>It works</span>
+        </label>
+      </section>
+
+      <div className="cc-more">
+        {more.map(([label, body]) => (
+          <details key={label}>
+            <summary>{label}</summary>
+            <div className="cc-more-body">{body}</div>
+          </details>
+        ))}
+      </div>
+
+      {next && <a className="next-link" href={`#${anchor(next.n)}`}>Next: {next.title}</a>}
+    </article>
+  )
+}
+const COMPACT_PREVIEW = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('compact')
+
 export default function Learn() {
   const [done, toggle] = useDone()
   const [current, setCurrent] = useState('start')
@@ -183,9 +246,10 @@ export default function Learn() {
               <h2 id="start-title">Before you start</h2>
               <ol>{BEFORE.map((s) => <li key={s}>{s}</li>)}</ol>
             </section>
-            {CHALLENGES.map((c, i) => (
-              <Challenge key={c.n} c={c} next={CHALLENGES[i + 1]} done={done.has(c.n)} onToggle={toggle} />
-            ))}
+            {CHALLENGES.map((c, i) => {
+              const Card = COMPACT_PREVIEW && c.n <= 2 ? CompactChallenge : Challenge
+              return <Card key={c.n} c={c} next={CHALLENGES[i + 1]} done={done.has(c.n)} onToggle={toggle} />
+            })}
           </div>
         </div>
       </section>
