@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumo Robot Idea Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's scouting board for a kids' LEGO sumo class; direct, friendly, practical.
+   IDEA: the sumo ring itself. The page is the ring seen from above, with each robot style parked in it.
+   PICTURE: top-down black ring with a white edge and four LEGO robot silhouettes (wedge, flipper, grabber, bumper), each a link to its shelf.
+   COLOUR and TYPE: ring black + white edge, LEGO red accent, binder teal support on a clean white page. Archivo italic 900 titles, Archivo body, JetBrains Mono for ports.
+   LAYOUT: ring band first, then filter row and search, then shelves of link cards per robot style. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#101213);--ink:light-dark(#16181a,#eceae4);--soft:light-dark(#5c6166,#a6aab0);
+--card:light-dark(#ffffff,#181b1d);--line:light-dark(#e4e1da,#2a2e31);
+--ring:#121314;--edge:#f4f2ec;--red:light-dark(#c8102e,#ff5a6e);--teal:light-dark(#0f7c7a,#4fd1c5);--chip:light-dark(#eef6f5,#173130)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font:italic 900 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:17px;max-width:34em;margin:0 0 18px}
+.note{font-size:14px;color:var(--soft);max-width:36em;margin:0}
+.ports{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.ports li{font:500 13px JetBrains Mono,monospace;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.ringbox{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;margin:0 auto}
+.ringbox svg{width:100%;height:100%;display:block}
+.ringbox a text{font:600 15px Archivo,sans-serif;fill:#fff}
+.ringbox a:focus-visible circle.hit,.ringbox a:hover circle.hit{stroke:var(--red);stroke-width:4}
+.ringbox a{cursor:pointer}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0b1515)}
+.chip:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=search]{font:16px Archivo,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;max-width:340px;margin-left:auto}
+.shelf{margin:0 0 44px}
+.shelf h2{font:italic 900 clamp(26px,3vw,34px)/1.1 Archivo,sans-serif;margin:0 0 6px}
+.shelf>p{margin:0 0 18px;color:var(--soft);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font:800 18px/1.25 Archivo,sans-serif}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--red)}
+.card p{margin:0;font-size:15px}
+.mod{background:var(--chip);border-radius:8px;padding:9px 11px;font-size:14px}
+.mod b{color:var(--teal)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:auto;padding-top:6px;font-size:13px;color:var(--soft)}
+.pay{color:var(--red);font-weight:600}
+.empty{display:none;padding:30px 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.ringbox{max-width:440px}}
+@media(max-width:600px){input[type=search]{max-width:none;margin-left:0}.tools{position:static}}
+@media(prefers-reduced-motion:no-preference){.bot{transition:transform .25s}.ringbox a:hover .bot{transform:scale(1.06)}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Sumo robots worth stealing ideas from</h1>
+    <p class="lede">Wedges, flippers, grabbers and bumper bots, gathered from around the web for the mod week before the tournament. Every card ends with one way to try the idea on our SPIKE Prime bot.</p>
+    <p class="note">Our bot already uses all six hub ports, so any mod that adds a motor has to give up a sensor first:</p>
+    <ul class="ports"><li>A, B drive</li><li>C, D light</li><li>E ultrasonic</li><li>F force</li></ul>
+  </div>
+  <div class="ringbox">
+    <svg viewBox="0 0 400 400" role="img" aria-labelledby="ringT">
+      <title id="ringT">Top-down sumo ring with four robot styles: wedge, flipper, grabber and bumper. Each one links to its shelf below.</title>
+      <defs>
+        <radialGradient id="mat" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#2a2c2e"/><stop offset="1" stop-color="#0d0e0f"/></radialGradient>
+        <g id="wheel"><rect x="-6" y="-13" width="12" height="26" rx="4" fill="#3a3d40"/></g>
+      </defs>
+      <circle cx="200" cy="200" r="196" fill="#000" opacity=".12" transform="translate(4 6)"/>
+      <circle cx="200" cy="200" r="190" fill="#f4f2ec"/>
+      <circle cx="200" cy="200" r="172" fill="url(#mat)"/>
+      <line x1="178" y1="200" x2="222" y2="200" stroke="#5b5e61" stroke-width="2" stroke-dasharray="4 4"/>
+      <a href="#wedge" aria-label="Wedges and scoops"><g class="bot" style="transform-origin:128px 132px">
+        <circle class="hit" cx="128" cy="132" r="52" fill="transparent"/>
+        <use href="#wheel" x="104" y="132"/><use href="#wheel" x="152" y="132"/>
+        <rect x="108" y="112" width="40" height="40" rx="6" fill="#f4f2ec"/>
+        <polygon points="104,112 152,112 160,92 96,92" fill="#c8102e"/>
+        <rect x="120" y="124" width="16" height="16" rx="3" fill="#ffcf00"/>
+        <text x="128" y="182" text-anchor="middle">Wedge</text></g></a>
+      <a href="#flipper" aria-label="Flippers and lifters"><g class="bot" style="transform-origin:272px 132px">
+        <circle class="hit" cx="272" cy="132" r="52" fill="transparent"/>
+        <use href="#wheel" x="248" y="132"/><use href="#wheel" x="296" y="132"/>
+        <rect x="252" y="112" width="40" height="40" rx="6" fill="#f4f2ec"/>
+        <rect x="256" y="88" width="8" height="28" rx="3" fill="#ffcf00" transform="rotate(-14 260 112)"/>
+        <rect x="280" y="88" width="8" height="28" rx="3" fill="#ffcf00" transform="rotate(14 284 112)"/>
+        <circle cx="272" cy="132" r="9" fill="#0f7c7a"/>
+        <text x="272" y="182" text-anchor="middle">Flipper</text></g></a>
+      <a href="#grabber" aria-label="Grabbers"><g class="bot" style="transform-origin:128px 266px">
+        <circle class="hit" cx="128" cy="266" r="52" fill="transparent"/>
+        <use href="#wheel" x="104" y="272"/><use href="#wheel" x="152" y="272"/>
+        <rect x="108" y="252" width="40" height="40" rx="6" fill="#f4f2ec"/>
+        <path d="M112 252 L104 232 L118 222" fill="none" stroke="#0f7c7a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M144 252 L152 232 L138 222" fill="none" stroke="#0f7c7a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="128" y="318" text-anchor="middle">Grabber</text></g></a>
+      <a href="#bumper" aria-label="Bumpers and defense"><g class="bot" style="transform-origin:272px 266px">
+        <circle class="hit" cx="272" cy="266" r="52" fill="transparent"/>
+        <use href="#wheel" x="248" y="272"/><use href="#wheel" x="296" y="272"/>
+        <rect x="252" y="252" width="40" height="40" rx="6" fill="#f4f2ec"/>
+        <rect x="244" y="238" width="56" height="10" rx="5" fill="#c8102e"/>
+        <rect x="244" y="296" width="56" height="10" rx="5" fill="#c8102e"/>
+        <text x="272" y="318" text-anchor="middle" dy="12">Bumper</text></g></a>
+    </svg>
+  </div>
+</div></section>
+
+<nav class="tools" aria-label="Filter robots"><div class="wrap" id="chips">
+  <input type="search" id="q" placeholder="Search robots, e.g. scoop, EV3, free" aria-label="Search robots">
+</div></nav>
+
+<main class="band"><div class="wrap" id="shelves"></div><p class="empty wrap" id="empty">Nothing matches that search. Try a shorter word.</p></main>
+
+<footer class="band"><div class="wrap">
+  <p>Found by web search on 3 Dec 2026. Cards marked paid need a book or subscription to see the full build. Older NXT and EV3 builds use different ports and wheels, so treat them as ideas to rebuild in SPIKE, not instructions to copy. Check your event's rules before adding moving parts: our rules page fixes size at 12 × 12 in and weight at 2 lb, LEGO only.</p>
+</div></footer>
+
+<script>
+{
+const SHELVES=[
+ ['wedge','Wedges and scoops','Get the front edge under the other robot so its wheels lose grip. The most successful style in mini-sumo, and the easiest to build.'],
+ ['flipper','Flippers and lifters','A motor lifts or flips the opponent. Powerful, but on our bot it costs a sensor port.'],
+ ['grabber','Grabbers','Claws that hold on while the drive motors push.'],
+ ['bumper','Bumpers and defense','Sense hits from more sides, sit low, and be hard to push.'],
+ ['spike','Complete SPIKE and LEGO builds','Whole robots to compare with ours, from the base up.'],
+ ['run','Running the tournament','Rule sets and write-ups from people who have run LEGO sumo events.'],
+ ['beyond','Beyond LEGO','Non-LEGO sumo robots, for inspiration only.']
+];
+const R=[
+ ['wedge','Have A Nice Day mini-sumo','https://robotroom.com/Have-A-Nice-Day.html','Robot Room','Eight wheels, a LEGO body and a scoop that starts raised and drops flat onto the ring when the match begins, so there is no gap for an enemy scoop.','Hinge a wedge of slopes at the front that falls forward when the robot first drives, so the bot still fits the size check at the start.'],
+ ['wedge','Bugdozer','https://robotroom.com/BugdozerBody.html','Robot Room','LEGO-based underbody with a metal scoop whose front edge is beveled so other scoops cannot slide underneath it.','Lower the front slopes until they just brush the mat. A sheet of paper should barely slide under.'],
+ ['wedge','Pencil Pusher build log','https://robotroom.com/NumberTwo3.html','Robot Room','Another mini-sumo build log from the same site, good for seeing how a builder works through a design.','Read it with the class and list three choices the builder made and why.'],
+ ['wedge','Attach the scoop (Parallax SumoBot)','https://learn.parallax.com/courses/build-your-sumobot-wx/lessons/attach-the-scoop/','Parallax','Step-by-step lesson for adding a scoop to a classic kit sumo robot.','Use it as a model for writing your own build steps for a SPIKE scoop.'],
+ ['wedge','Wedges in combat robotics','https://robotwars.fandom.com/wiki/Wedges','Robot Wars Wiki','History of the wedge in TV robot combat, including why some robots ride straight up them.','Watch out for bots with arms that climb a wedge. A wide, flat wedge resists this better than a narrow one.'],
+ ['wedge','SPIKE sumobot with front and back scoops','https://packtpub.com/en-bg/product/design-innovative-robots-with-lego-spike-prime-9781801811576/chapter/chapter-5-building-a-sumobot-5/section/building-the-base-ch05lvl1sec36','Packt book','An open-frame SPIKE Prime sumobot with small scoops on both ends and yellow 1×2 slopes as a lifting bumper.','Add a scoop to the back too, so getting turned around is not a loss.','paid'],
+ ['flipper','EV3 triple-torque flipper','https://flic.kr/photos/42988571@N08/31909192345','Flickr','A third motor in the middle drives yellow flipper arms that upend opponents. Instructions file and parts list are on Rebrickable.','Swap the force sensor on F for a medium motor and lift a pair of arms when the ultrasonic sees an opponent under 10 cm.'],
+ ['flipper','Pneumatic flipper robot','https://courses.ideate.cmu.edu/48-390/s2016/index.html%3Fp=128.html','CMU course','An autonomous flipper powered by air. The flipper worked well; the robot\'s sides were its weak spot.','Whatever you add to the front, check how easily the bot gets pushed from the side.'],
+ ['flipper','Hackley four-motor sumobot','https://sites.google.com/view/hackleysumobot/building','Hackley School','Drives front and back wheels with four motors, and explains center of gravity and gearing for lifting an opponent.','Move the hub lower and toward the front and compare pushing power before and after.'],
+ ['grabber','Grabberus','https://fllcasts.com/materials/1708-grabberus-lego-spike-prime-grabber','FLLCasts','SPIKE Prime robot with two medium drive motors and a third motor working a front grabber made from angled liftarms and gears.','A grabber needs a free port too. Try it in a practice round before betting a tournament match on it.','paid'],
+ ['grabber','SPIKE Prime official building instructions','https://education.lego.com/en-us/support/spike-prime/building-instructions','LEGO Education','Official models, including the robotic hand and claw-style builds you can borrow mechanisms from.','Build just the claw from an official model and see if it mounts on our front frame.'],
+ ['bumper','EV3 two-bumper sumo','https://xtuml.github.io/sumo/sumo.html','xtUML','Two bumpers, each with its own touch sensor, plus a line sensor. Uses only parts from the EV3 core set.','Extend our force sensor with a wide beam so a hit anywhere across the front presses it.'],
+ ['bumper','NXT mini sumo','https://nxtprograms.com/mini_sumo/index.html','NXT Programs','A small sumo robot with step-by-step building pictures. Stresses calibrating the light sensor to the real ring.','Before each match, read the light sensor values on the actual ring and adjust the white-line number.'],
+ ['bumper','NXT Sumo Pusher attachment','https://www.nxtprograms.com/NXT2/multi-bot/pusher/steps.html','NXT Programs','A pusher attachment that turns a basic driving robot into a simple sumo bot.','Compare a flat pusher with a sloped wedge in a push test: which one moves the other robot farther?'],
+ ['bumper','Building a Solid Sumobot (Robot Inventor)','https://packtpub.com/en-kr/product/smart-robotics-with-lego-mindstorms-robot-inventor-9781800568402/chapter/chapter-6-building-a-solid-sumobot-6/section/chapter-6-building-a-solid-sumobot-6','Packt book','A Robot Inventor sumobot built low to the ground so it is hard to flip.','Count how many studs of clearance your bot has underneath. Less is better.','paid'],
+ ['spike','LEGO Sumo Bot SPIKE build','https://legosumobot.com/spike-sumo-bot','legosumobot.com','A SPIKE Prime sumobot with a larger-wheel version and programming steps for light and ultrasonic sensors.','Build the big-wheel version and race it against ours: faster, but easier to push?'],
+ ['spike','A Simple SPIKE Prime Robot (PDF)','https://usm.maine.edu/stem-outreach-services/wp-content/uploads/sites/421/2023/10/a_simple_spike_prime_robot-6onapage2.pdf','Univ. of Southern Maine','A free drive base for SPIKE Prime. Free for non-profit education use.','Good spare chassis for a team that wants to start a new design from scratch.'],
+ ['spike','NXT sumo bot','https://nxtprograms.com/Inventor/sumo_bot/index.html','NXT Programs','A sumo robot built on a line-follower base, with building steps.','Older system, but the layout of sensor in front of wheels matches ours.'],
+ ['run','NSW RoboCup sumo challenge','https://sites.google.com/education.nsw.gov.au/robocupresources/run-a-school-robocup/sumo-challenge','NSW Education','How a school runs sumo: best of three, a drop test for sturdiness, a typical parts list, and lift ideas like ramps or a medium motor.','Add a drop test to tech check: robot falls from a few inches and must not lose parts.'],
+ ['run','EPL LEGO Sumo Rules (PDF)','https://epl.org/wp-content/uploads/2018/02/LEGO-Sumo-Rules.pdf','Library rule set','A library\'s LEGO sumo rules: 12 × 12 in, 2 lb, LEGO pieces only.','Matches our limits, so it is a handy second rule sheet to compare.'],
+ ['run','RoboCup Junior SA sumo rules 2025 (PDF)','https://www.robocupjunior.org.au/wp-content/uploads/2025/05/RoboCup-Junior-South-Australia-sumo-rules-2025.pdf','RoboCup Junior','A current competition rulebook that allows NXT, EV3, SPIKE Prime or Robot Inventor in its featherweight sumo class.','Shows students what a real league rulebook looks like.'],
+ ['run','Sumobot Challenge activity','https://www.teachengineering.org/activities/umo_challenges_lesson02_activity2','TeachEngineering','A classroom sumo activity for EV3 or NXT, with materials and steps for the teacher.','Borrow its reflection questions for after the tournament.'],
+ ['run','Report from a hardcore LEGO Sumo contest','https://geekdad.com/2008/01/report-from-a-h/','GeekDad','A write-up of a serious LEGO sumo event and the robots that showed up.','Read the robot descriptions aloud and have teams guess which would beat ours.'],
+ ['run','Sumobot design report','https://sce.nau.edu/capstone/projects/ME/2018/18F6_Sumobot/docs/rep/FR.pdf','NAU capstone','A university team\'s design report naming concepts such as a treaded defensive shell and a one-direction pusher.','Show older students how engineers compare designs before building.'],
+ ['beyond','3D-printed sumo robot','https://blog.arduino.cc/?p=33768','Arduino blog','An Arduino-powered, 3D-printed robot made for sumo tournaments.','Not legal in LEGO sumo, but a good look at where the hobby goes next.'],
+ ['beyond','150 g front flipper','https://www.myminifactory.com/object/3d-print-150g-front-flipper-robot-116907','MyMiniFactory','A printable tiny combat robot with a front flipper.','Compare its flipper shape with the EV3 flipper above.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shelves=document.getElementById('shelves'),chips=document.getElementById('chips'),q=document.getElementById('q'),empty=document.getElementById('empty');
+let cat='all';
+chips.insertAdjacentHTML('afterbegin',[['all','All']].concat(SHELVES.map(s=>[s[0],s[1].split(' ')[0]])).map(([id,l])=>`<button class="chip" data-c="${id}" aria-pressed="${id==='all'}">${esc(l)}</button>`).join(''));
+function draw(){
+  const t=q.value.trim().toLowerCase();let n=0;
+  shelves.innerHTML=SHELVES.filter(s=>cat==='all'||s[0]===cat).map(([id,name,blurb])=>{
+    const items=R.filter(r=>r[0]===id&&(!t||r.join(' ').toLowerCase().includes(t)||(t==='free'&&!r[6])));
+    n+=items.length;if(!items.length)return'';
+    return `<section class="shelf" id="${id}"><h2>${esc(name)}</h2><p>${esc(blurb)}</p><div class="grid">${items.map(r=>`<article class="card"><h3><a href="${esc(r[2])}" target="_blank" rel="noopener">${esc(r[1])}</a></h3><p>${esc(r[4])}</p><p class="mod"><b>Try it:</b> ${esc(r[5])}</p><div class="meta"><span>${esc(r[3])}</span>${r[6]?'<span class="pay">Paid, preview only</span>':'<span>Free to read</span>'}</div></article>`).join('')}</div></section>`;
+  }).join('');
+  empty.style.display=n?'none':'block';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw();try{localStorage.setItem('sumoCat',cat)}catch(_){}});
+q.addEventListener('input',draw);
+document.querySelectorAll('.ringbox a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);cat='all';q.value='';chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c==='all'));draw();document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+try{const s=localStorage.getItem('sumoCat');if(s&&(s==='all'||SHELVES.some(x=>x[0]===s))){cat=s;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c===s))}}catch(_){}
+draw();
+}
+</script>
+</body>
+</html>
